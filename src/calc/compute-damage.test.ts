@@ -424,3 +424,106 @@ describe('shouldActivateAbility', () => {
     ).toBe(true)
   })
 })
+
+describe('computeDamage — @smogon/calc 0.12.0', () => {
+  const mon = (
+    species: ChampionsPokemon['species'],
+    ability: string,
+    item: ChampionsPokemon['item'],
+    statPoints: ChampionsPokemon['statPoints'],
+    nature: ChampionsPokemon['nature'] = 'Serious',
+  ): ChampionsPokemon => ({ species, nature, ability, item, statPoints, moves: [] })
+
+  const noSp = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
+  const garchomp = mon('Garchomp', 'Rough Skin', 'Leftovers', {
+    ...noSp,
+    atk: 32,
+  })
+
+  // 0.12.0 implements Aura Guard (Lucario-Mega-Z): contact moves deal half
+  // damage. On 0.11.0 the ability was unknown and had no effect.
+  it('halves contact damage into Aura Guard', () => {
+    const lucarioZ = (ability: string): ChampionsPokemon =>
+      mon('Lucario-Mega-Z', ability, 'Lucarionite Z', noSp)
+    const hit = (ability: string, move: string) =>
+      computeDamage(
+        { pokemon: garchomp, params: baseParams },
+        { pokemon: lucarioZ(ability), params: baseParams },
+        move,
+        emptyField,
+        { isSingleTarget: true },
+      )!
+    const guarded = hit('Aura Guard', 'Dragon Claw')
+    const unguarded = hit('Inner Focus', 'Dragon Claw')
+    expect(guarded.range[1]).toBeLessThan(unguarded.range[1])
+    expect(guarded.range[1] / unguarded.range[1]).toBeCloseTo(0.5, 1)
+    // Earthquake makes no contact, so Aura Guard changes nothing.
+    expect(hit('Aura Guard', 'Earthquake').range).toEqual(
+      hit('Inner Focus', 'Earthquake').range,
+    )
+  })
+
+  // The Regulation M-D Megas are missing from the calc's bundled species
+  // data; speciesOverride supplies them from the Champions dex.
+  it.each([
+    ['Heatran-Mega', 'Water Compaction', 'Heatranite', 'Heat Wave'],
+    ['Latias-Mega', 'Levitate', 'Latiasite', 'Dragon Pulse'],
+    ['Latios-Mega', 'Levitate', 'Latiosite', 'Dragon Pulse'],
+    ['Tatsugiri-Curly-Mega', 'Special Order', 'Tatsugirinite', 'Muddy Water'],
+  ] as const)('computes damage for the M-D Mega %s', (species, ability, item, move) => {
+    const r = computeDamage(
+      { pokemon: mon(species, ability, item, { ...noSp, spa: 32 }), params: baseParams },
+      { pokemon: incineroar, params: baseParams },
+      move,
+      emptyField,
+    )
+    expect(r).not.toBeNull()
+    expect(r!.range[0]).toBeGreaterThan(0)
+  })
+
+  // KNOWN ISSUES on 0.12.0. Upstream smogon/damage-calc fixed both after the
+  // 0.12.0 release (Support Champions M-D, #866). These tests pin the current
+  // behavior on purpose: when a calc release changes it, they fail, and the
+  // README "Known issues" entry (and the "+1 MTatsu" workaround) must go.
+  describe('known issues (remove when @smogon/calc ships Champions M-D)', () => {
+    const megaTatsu = (ability: string): ChampionsPokemon =>
+      mon('Tatsugiri-Curly-Mega', ability, 'Tatsugirinite', { ...noSp, spa: 32 })
+    const muddyWater = (ability: string, spa: number) =>
+      computeDamage(
+        {
+          pokemon: megaTatsu(ability),
+          params: { ...baseParams, boosts: { ...baseParams.boosts, spa } },
+        },
+        { pokemon: incineroar, params: baseParams },
+        'Muddy Water',
+        emptyField,
+      )!
+
+    it('does NOT apply the Special Order +1 Sp. Atk; a typed +1 is the workaround', () => {
+      // The ability alone changes nothing…
+      expect(muddyWater('Special Order', 0).range).toEqual(
+        muddyWater('Commander', 0).range,
+      )
+      // …and the manual boost ("+1 MTatsu Muddy Water") gives the real number.
+      expect(muddyWater('Special Order', 1).range[1]).toBeGreaterThan(
+        muddyWater('Special Order', 0).range[1],
+      )
+    })
+
+    it('uses the old 1.5x Toxic Boost multiplier (Champions v1.3.0 made it 2.0x)', () => {
+      const zangoose = (ability: string): ChampionsPokemon =>
+        mon('Zangoose', ability, 'Toxic Orb', { ...noSp, atk: 32 })
+      const closeCombat = (ability: string) =>
+        computeDamage(
+          { pokemon: zangoose(ability), params: { ...baseParams, status: 'tox' } },
+          { pokemon: incineroar, params: baseParams },
+          'Close Combat',
+          emptyField,
+        )!
+      const ratio =
+        closeCombat('Toxic Boost').range[1] / closeCombat('Immunity').range[1]
+      expect(ratio).toBeGreaterThan(1.45)
+      expect(ratio).toBeLessThan(1.55)
+    })
+  })
+})
