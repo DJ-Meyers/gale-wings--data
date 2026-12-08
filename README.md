@@ -21,6 +21,13 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.1.1
+
+- **M-D default moves revised.** Cobalion and Regirock now default to
+  Body Press, Dondozo to Wave Crash, Registeel to Heavy Slam,
+  Tatsugiri-Curly-Mega to Muddy Water, and Terrakion to Rock Slide.
+  Natures and abilities are unchanged.
+
 ### 4.1.0
 
 - **Bump `@smogon/calc` to `^0.12.0`.** `computeDamage` now applies
