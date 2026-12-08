@@ -456,7 +456,7 @@ describe('vgc2026_MD speciesDefaults', () => {
   it('should curate a known signature spread (Dondozo)', () => {
     expect(vgc2026_MD.speciesDefaults.Dondozo).toEqual({
       nature: 'Adamant',
-      move: 'Order Up',
+      move: 'Wave Crash',
       ability: 'Unaware',
     })
   })

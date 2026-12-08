@@ -14,9 +14,9 @@ import type { Vgc2026_MDSpecies } from './vgc-2026-m-d'
 
 export const vgc2026_MDDefaults = {
   ...vgc2026_MCDefaults,
-  Cobalion: { nature: 'Jolly', move: 'Sacred Sword' },
+  Cobalion: { nature: 'Jolly', move: 'Body Press' },
   Cryogonal: { nature: 'Timid', move: 'Freeze-Dry' },
-  Dondozo: { nature: 'Adamant', move: 'Order Up', ability: 'Unaware' },
+  Dondozo: { nature: 'Adamant', move: 'Wave Crash', ability: 'Unaware' },
   Flamigo: { nature: 'Jolly', move: 'Close Combat', ability: 'Scrappy' },
   Flygon: { nature: 'Jolly', move: 'Earthquake' },
   Grafaiai: { nature: 'Jolly', move: 'Gunk Shot', ability: 'Prankster' },
@@ -34,12 +34,12 @@ export const vgc2026_MDDefaults = {
   Regidrago: { nature: 'Modest', move: 'Dragon Energy' },
   Regieleki: { nature: 'Timid', move: 'Thunderbolt' },
   Regigigas: { nature: 'Adamant', move: 'Crush Grip' },
-  Regirock: { nature: 'Adamant', move: 'Rock Slide', ability: 'Clear Body' },
-  Registeel: { nature: 'Impish', move: 'Body Press', ability: 'Clear Body' },
+  Regirock: { nature: 'Adamant', move: 'Body Press', ability: 'Clear Body' },
+  Registeel: { nature: 'Impish', move: 'Heavy Slam', ability: 'Clear Body' },
   Seviper: { nature: 'Adamant', move: 'Gunk Shot', ability: 'Infiltrator' },
   Tatsugiri: { nature: 'Modest', move: 'Muddy Water', ability: 'Commander' },
-  'Tatsugiri-Curly-Mega': { nature: 'Modest', move: 'Draco Meteor' },
-  Terrakion: { nature: 'Jolly', move: 'Close Combat' },
+  'Tatsugiri-Curly-Mega': { nature: 'Modest', move: 'Muddy Water' },
+  Terrakion: { nature: 'Jolly', move: 'Rock Slide' },
   Virizion: { nature: 'Jolly', move: 'Leaf Blade' },
   Zangoose: { nature: 'Adamant', move: 'Facade', ability: 'Toxic Boost' },
 } as const satisfies Partial<Record<Vgc2026_MDSpecies, SpeciesDefault>>
