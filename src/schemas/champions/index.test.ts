@@ -17,7 +17,7 @@ describe('championsItemsSchema', () => {
     },
   )
 
-  it.each(['Assault Vest', 'Ability Shield', 'Not A Real Item'])(
+  it.each(['Covert Cloak', 'Ability Shield', 'Not A Real Item'])(
     'should reject non-Champions item %s',
     (name) => {
       expect(championsItemsSchema.safeParse(name).success).toBe(false)
@@ -34,8 +34,8 @@ describe('championsMovesSchema', () => {
   )
 
   // M-C signature moves: flagged isNonstandard in @pkmn/mods 0.10.11,
-  // un-flagged by the showdown-patch Moves overlay once their learners
-  // became legal upstream.
+  // un-flagged upstream (shipped in @pkmn/mods 0.11.2) once their learners
+  // became legal.
   it.each(['Pyro Ball', 'Glaive Rush'])(
     'should accept M-C signature move %s',
     (name) => {

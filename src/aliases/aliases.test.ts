@@ -90,11 +90,6 @@ describe('M-C species aliases', () => {
     ['Bax', 'Baxcalibur'],
     ['Mence', 'Salamence'],
     ['Sir', 'Sirfetch’d'],
-    ['ZAbsol', 'Absol-Mega-Z'],
-    ['AbsolZ', 'Absol-Mega-Z'],
-    ['LucZ', 'Lucario-Mega-Z'],
-    ['Zucario', 'Lucario-Mega-Z'],
-    ['Zarchomp', 'Garchomp-Mega-Z'],
     ['indd-f', 'Indeedee-F'],
     ['Squawk', 'Squawkabilly'],
   ] as const)('resolves %s to %s', (alias, canonical) => {
@@ -116,6 +111,70 @@ describe('M-C species aliases', () => {
     expect(SPECIES_ALIASES.get(toID('paw'))).toBe('Pawmot')
     expect(SPECIES_ALIASES.get(toID('pawmo'))).toBeUndefined()
     expect(SPECIES_ALIASES.get(toID('pawmi'))).toBeUndefined()
+  })
+})
+
+describe('M-D species aliases', () => {
+  it.each([
+    ['Dozo', 'Dondozo'],
+    ['Tatsu', 'Tatsugiri'],
+    ['Giri', 'Tatsugiri'],
+    ['Tran', 'Heatran'],
+    ['PZ', 'Porygon-Z'],
+    ['Pory-Z', 'Porygon-Z'],
+    ['Eleki', 'Regieleki'],
+    ['Drago', 'Regidrago'],
+    ['Gigas', 'Regigigas'],
+    ['Terrak', 'Terrakion'],
+    ['Zang', 'Zangoose'],
+    ['Migo', 'Flamigo'],
+    ['Flamingo', 'Flamigo'],
+    ['Goose', 'Zangoose'],
+    ['Kec', 'Kecleon'],
+  ] as const)('resolves %s to %s', (alias, canonical) => {
+    expect(SPECIES_ALIASES.get(toID(alias))).toBe(canonical)
+  })
+
+  // 'coba' is the derived shorthand for Coba Berry, and item aliases run
+  // before species aliases in the parser, so Cobalion gets no 'Coba' alias.
+  it('leaves coba to Coba Berry', () => {
+    expect(SPECIES_ALIASES.get(toID('coba'))).toBeUndefined()
+    expect(ITEM_ALIASES.get(toID('coba'))).toBe('Coba Berry')
+  })
+
+  // Mega shorthands (MTatsu, TatsuM, Zarchomp-style Z forms, …) belong to the
+  // api parser's mega-shorthand builder. A curated row here would collide
+  // with it, so the Z-Megas and Mega Tatsugiri get none.
+  it.each([
+    'ZAbsol',
+    'AbsolZ',
+    'Zarchomp',
+    'Zucario',
+    'LucZ',
+    'Tatsugiri-Mega',
+    'Tatsu-Mega',
+    'Meowstic-Mega',
+  ])(
+    'does NOT curate the mega shorthand %s',
+    (alias) => {
+      expect(SPECIES_ALIASES.get(toID(alias))).toBeUndefined()
+    },
+  )
+})
+
+describe('M-D item aliases', () => {
+  it.each([
+    ['band', 'Choice Band'],
+    ['specs', 'Choice Specs'],
+    ['av', 'Assault Vest'],
+    ['WP', 'Weakness Policy'],
+    ['FOrb', 'Flame Orb'],
+    ['TOrb', 'Toxic Orb'],
+    ['AOrb', 'Adrenaline Orb'],
+    // Bare 'orb' stays with Life Orb.
+    ['orb', 'Life Orb'],
+  ] as const)('resolves %s to %s', (alias, canonical) => {
+    expect(ITEM_ALIASES.get(toID(alias))).toBe(canonical)
   })
 })
 

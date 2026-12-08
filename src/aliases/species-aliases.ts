@@ -1,7 +1,6 @@
 import type { AllSpeciesName } from '~/types/champions/regulation'
 
 export const speciesAliases = {
-  'Absol-Mega-Z': ['ZAbsol', 'AbsolZ'],
   Aerodactyl: ['Aero'],
   Aggron: ['The Wall'],
   Alakazam: ['Zam'],
@@ -44,6 +43,7 @@ export const speciesAliases = {
     'Hisui-Decidueye',
     'Decidueye Hisuian',
   ],
+  Dondozo: ['Dozo'],
   Dragalge: ['Drag', 'Algae', 'Alge'],
   Dragapult: ['Pult'],
   Dragonite: ['Dnite'],
@@ -51,9 +51,9 @@ export const speciesAliases = {
   Excadrill: ['Exca', 'Drill'],
   Farigiraf: ['Fari', 'Farig', 'giraf'],
   Feraligatr: ['Gator', 'gatr'],
+  Flamigo: ['Migo', 'Flamingo'],
   Froslass: ['Fross', 'Fros', 'Lass'],
   Garchomp: ['Chomp'],
-  'Garchomp-Mega-Z': ['Zarchomp'],
   Gardevoir: ['Gard', 'Garde'],
   Garganacl: ['Garg'],
   Gholdengo: ['Gold', 'Ghold'],
@@ -72,6 +72,7 @@ export const speciesAliases = {
   Grimmsnarl: ['Grimm', 'Grim'],
   Gyarados: ['Gyara'],
   Hatterene: ['Hat', 'Hatt'],
+  Heatran: ['Tran'],
   Heracross: ['Hera'],
   Hippowdon: ['Hippo'],
   Houndstone: ['Hound', 'HStone'],
@@ -79,11 +80,11 @@ export const speciesAliases = {
   Indeedee: ['indd', 'indd-m'],
   'Indeedee-F': ['inddf', 'indd-f'],
   Kangaskhan: ['Kang', 'Kanga'],
+  Kecleon: ['Kec'],
   Kingambit: ['Gambit', 'Cringegambit', 'KG'],
   'Kommo-o': ['Kommo', 'komo', 'komoo', 'komo o', 'komo-o'],
   Krookodile: ['Krook'],
   Lopunny: ['bunny'],
-  'Lucario-Mega-Z': ['Zucario', 'LucarioZ', 'LucZ'],
   Luxray: ['Lux'],
   Mabosstiff: ['Mabostiff', 'Bosstiff'],
   Machamp: ['Champ'],
@@ -91,9 +92,6 @@ export const speciesAliases = {
   Mamoswine: ['Mamo'],
   Maushold: ['Maus', 'Mouse'],
   Mawile: ['Maw'],
-  // Mega Meowstic is identical across genders; default the bare
-  // 'Meowstic-Mega' to the female form.
-  'Meowstic-F-Mega': ['Meowstic-Mega'],
   Metagross: ['Meta', 'Mgross'],
   Milotic: ['Milli', 'Milly', 'Milo'],
   Ninetales: ['Ninetails'],
@@ -122,6 +120,7 @@ export const speciesAliases = {
   Perrserker: ['Purr', 'Perr', 'Serker'],
   Pincurchin: ['Pin', 'Urchin'],
   Politoed: ['Poli', 'toed'],
+  'Porygon-Z': ['PZ', 'PoryZ', 'Pory-Z'],
   Raichu: ['Chu', 'Rai'],
   'Raichu-Alola': [
     'Alolan Raichu',
@@ -130,6 +129,9 @@ export const speciesAliases = {
     'Alola-Raichu',
     'Raichu Alolan',
   ],
+  Regidrago: ['Drago'],
+  Regieleki: ['Eleki'],
+  Regigigas: ['Gigas'],
   Rillaboom: ['Rilla', 'Gorilla'],
   'Rotom-Fan': ['Rotom-Flying', 'Rotom-Fly', 'Fan'],
   'Rotom-Frost': [
@@ -204,6 +206,7 @@ export const speciesAliases = {
   Swampert: ['Pert', 'Swamp'],
   Sylveon: ['Sylv'],
   Talonflame: ['Talon'],
+  Tatsugiri: ['Tatsu', 'Giri'],
   'Tauros-Paldea-Aqua': [
     'Tauros-Water',
     'Tauros-PA',
@@ -231,6 +234,7 @@ export const speciesAliases = {
     'TaurosP Fighting',
     'TaurosFight',
   ],
+  Terrakion: ['Terrak'],
   Tinkaton: ['Tink', 'Tinkywinky'],
   Torkoal: ['Turtle', 'Tork'],
   Toxapex: ['Pex'],
@@ -256,6 +260,7 @@ export const speciesAliases = {
   Whimsicott: ['Whims'],
   Wigglytuff: ['Wiggly', 'Tuff'],
   Wyrdeer: ['Wyrd'],
+  Zangoose: ['Zang', 'Goose'],
   Zoroark: ['Zorark', 'Zoro'],
   'Zoroark-Hisui': [
     'Zoroark-H',

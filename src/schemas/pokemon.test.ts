@@ -102,7 +102,7 @@ describe('looseChampionsPokemonSchema', () => {
   it('should reject a non-Champions item', () => {
     const result = looseChampionsPokemonSchema.safeParse({
       ...baseIncineroar,
-      item: 'Assault Vest',
+      item: 'Covert Cloak',
     })
     expect(result.success).toBe(false)
   })

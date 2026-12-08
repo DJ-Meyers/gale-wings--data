@@ -52,10 +52,6 @@ const dex = Dex.mod('champions' as ID, {
 // ModData.Aliases is silently ignored by Dex.mod (its loader hard-reads the
 // shared @pkmn/dex DATA), so the override has to happen on the constructed
 // dex. Spread into a fresh object so we don't mutate the shared reference.
-//
-// Notable consequence: this also overrides upstream's 'Meowstic-Mega' →
-// male default with our 'Meowstic-Mega' → female mapping, since the stats
-// are identical and Floette/Meowstic users typically default to F.
 dex.data.Aliases = {
   ...dex.data.Aliases,
   ...Object.fromEntries(SPECIES_ALIASES),
@@ -168,10 +164,12 @@ export const effectiveLearnset = (
   const isAdditiveForme = Object.keys(own).length < ADDITIVE_FORME_LEARNSET_MAX
   const base = baseFormeForLearnset(species)
   if (isAdditiveForme && base && base !== species.name) {
-    const baseId = dex.species.get(base)?.id
-    if (baseId) {
-      const baseLearnset = dex.data.Learnsets?.[baseId]?.learnset ?? {}
-      return filterFormatLegal({ ...baseLearnset, ...own })
+    // Recurse: the forme a Mega reverts to can itself hold no learnset
+    // (Tatsugiri-Droopy-Mega → Tatsugiri-Droopy → Tatsugiri). Each hop moves
+    // to a different, more basic forme, so the walk terminates.
+    const baseSpecies = dex.species.get(base)
+    if (baseSpecies?.exists) {
+      return filterFormatLegal({ ...effectiveLearnset(baseSpecies), ...own })
     }
   }
   return filterFormatLegal(own)

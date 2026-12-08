@@ -21,6 +21,64 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.0.0
+
+- **VGC 2026 Regulation Set M-D** (live 2026-12-02 to 2027-03-03 UTC,
+  Champions v1.3.0). Adds `vgc2026_MD` as a sibling export of `vgc2026_MC`
+  and re-points `currentRegulation` at it. M-D is a strict superset of M-C:
+  every M-C species and item stays legal, plus 28 species entries and 12
+  items. New species (24 base entries): Heatran, Latias, Latios, Dondozo,
+  Tatsugiri, Greninja-Bond (Battle Bond), Regirock, Regice, Registeel, Regieleki, Regidrago,
+  Regigigas, Cobalion, Terrakion, Virizion, Porygon-Z, Flygon, Grumpig,
+  Zangoose, Seviper, Kecleon, Cryogonal, Flamigo, Grafaiai. New Megas (4):
+  Heatran-Mega (Water Compaction), Latias-Mega, Latios-Mega, and
+  Tatsugiri-Curly-Mega (Special Order). Upstream also un-flags
+  Tatsugiri-Droopy, Tatsugiri-Stretchy, and their two Megas. They are
+  identical in battle to the Curly form and are left out on purpose. New items: Choice Band, Choice Specs,
+  Assault Vest, Weakness Policy, Toxic Orb, Flame Orb, Mirror Herb,
+  Adrenaline Orb, Heatranite, Latiasite, Latiosite, Tatsugirinite. The
+  delta is derived from the Showdown commit `273d6e76` ("Implement
+  Champions v1.3.0 data"). Porygon2 stays illegal. 28 curated species
+  defaults added on top of M-C's 114 (hand-curated; no defaults CSV).
+  **Breaking:** anything inferred off `currentRegulation.legalSpecies` /
+  `.legalItems` widens to the M-D literal unions (`Vgc2026_MDSpecies` /
+  `Vgc2026_MDItem`), and `RegulationId` gains `'vgc2026_MD'`. All four
+  regulations remain exported.
+- **Bump `@pkmn/{dex,mods,data}` to `^0.11.2`.** Upstream `0.11.2`
+  (2026-12-06) ships the M-C and M-D Champions data, the December 2026
+  balance changes (Rock Slide 95% accuracy and 20% flinch; Frost Breath,
+  Steel Wing, Screech, and Metal Sound 100% accuracy), the M-D signature
+  moves (Order Up, Magma Storm, Mist Ball, Luster Purge, Dragon Energy,
+  Thunder Cage, Crush Grip, Doodle, Conversion, Conversion 2), and the new
+  `Special Order` ability. The generated Showdown delta in
+  `src/constants/champions/showdown-patch/` is regenerated at pin
+  `20923d43` and is now **empty**: npm matches Showdown master. The
+  overlay wiring and its parity test stay in place for the next regulation.
+  `all-species.ts` and `all-items.ts` are re-snapshotted (2 new species
+  names, 4 new item names from upstream).
+- **Fix: empty learnset for Tatsugiri-Droopy-Mega and
+  Tatsugiri-Stretchy-Mega.** `effectiveLearnset` took one hop to the forme
+  a Mega reverts to. Those two Megas revert to formes that hold no learnset
+  themselves, so the result was empty. The walk is now recursive
+  (Mega → Droopy/Stretchy → base Tatsugiri).
+- **Sprite manifest refresh** to `smogon/sprites@5eb182dd`. Adds the M-D
+  sprites.
+- **Alias updates.** Species: Dozo, Tatsu/Giri, Tran, PZ/PoryZ/Pory-Z,
+  Eleki, Drago, Gigas, Terrak, Zang/Goose, Migo/Flamingo, Kec. Cobalion
+  gets no `Coba` alias (reserved for Coba Berry). Items: WP, FOrb, TOrb,
+  AOrb. `band`, `specs`, `vest`, and `av` existed already and resolve now
+  that the items are legal.
+- **Removed aliases.** `ZAbsol` / `AbsolZ` (Absol-Mega-Z), `Zarchomp`
+  (Garchomp-Mega-Z), and `Zucario` / `LucarioZ` / `LucZ` (Lucario-Mega-Z): mega shorthands belong to the api
+  parser's mega-shorthand builder, and curated rows collide with it. For
+  the same reason Mega Tatsugiri gets no curated alias, and the
+  `Meowstic-Mega` → Meowstic-F-Mega row is removed: bare `Meowstic-Mega`
+  now resolves through the upstream dex alias (the male form; the stats
+  are identical). `plate` no longer resolves to Life Orb.
+- **Not included:** `@smogon/calc` stays at `^0.11.0`, so damage results
+  do not yet reflect the December ability changes (Toxic Boost, permanent
+  Flash Fire on Megas, Stalwart) or Special Order.
+
 ### 3.0.1
 
 - **`Zarchomp` alias for Garchomp-Mega-Z.** Completes the Z-Mega portmanteau

@@ -19,8 +19,8 @@ export const spriteManifest: SpriteManifest = manifestJson
  * unknown or has no entry in the bundled manifest.
  *
  * Accepts a species name (canonical or alias) or a Species object. Strings
- * are routed through getSpecies() so aliases like 'KG' (→ Kingambit) and
- * 'Meowstic-Mega' (→ Meowstic-F-Mega) resolve to the right URL.
+ * are routed through getSpecies() so aliases like 'KG' (→ Kingambit)
+ * resolve to the right URL.
  */
 export function getSpriteUrl(
   pokemon: string | Species,
