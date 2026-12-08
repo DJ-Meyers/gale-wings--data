@@ -153,6 +153,7 @@ describe('M-D species aliases', () => {
     'LucZ',
     'Tatsugiri-Mega',
     'Tatsu-Mega',
+    'Meowstic-Mega',
   ])(
     'does NOT curate the mega shorthand %s',
     (alias) => {

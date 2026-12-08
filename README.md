@@ -71,8 +71,10 @@ See `.github/workflows/publish.yml`.
 - **Removed aliases.** `ZAbsol` / `AbsolZ` (Absol-Mega-Z), `Zarchomp`
   (Garchomp-Mega-Z), and `Zucario` / `LucarioZ` / `LucZ` (Lucario-Mega-Z): mega shorthands belong to the api
   parser's mega-shorthand builder, and curated rows collide with it. For
-  the same reason Mega Tatsugiri gets no curated alias. `plate` no longer
-  resolves to Life Orb.
+  the same reason Mega Tatsugiri gets no curated alias, and the
+  `Meowstic-Mega` → Meowstic-F-Mega row is removed: bare `Meowstic-Mega`
+  now resolves through the upstream dex alias (the male form; the stats
+  are identical). `plate` no longer resolves to Life Orb.
 - **Not included:** `@smogon/calc` stays at `^0.11.0`, so damage results
   do not yet reflect the December ability changes (Toxic Boost, permanent
   Flash Fire on Megas, Stalwart) or Special Order.

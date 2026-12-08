@@ -1,7 +1,5 @@
-import { toID } from '@smogon/calc'
 import { describe, expect, it } from 'vitest'
 
-import { SPECIES_ALIASES } from './aliases'
 import {
   vgc2026_MA,
   vgc2026_MC,
@@ -159,21 +157,6 @@ describe('M-C Mega species patch', () => {
     const mega = getSpecies('salamencemega')
     expect(mega.abilities).toEqual({ 0: 'Aerilate' })
     expect(mega.baseStats.def).toBe(130)
-  })
-})
-
-describe('Meowstic-Mega gender fallback', () => {
-  // Upstream @pkmn/mods/champions aliases 'Meowstic-Mega' to the male form;
-  // we override to the female form since the stats are identical and Floette/
-  // Meowstic users typically default to F.
-  it('should resolve bare Meowstic-Mega to the female form via dex.species.get', () => {
-    const mega = getSpecies('Meowstic-Mega')
-    expect(mega.name).toBe('Meowstic-F-Mega')
-    expect(mega.baseSpecies).toBe('Meowstic')
-  })
-
-  it('should resolve bare Meowstic-Mega to the female form via SPECIES_ALIASES', () => {
-    expect(SPECIES_ALIASES.get(toID('Meowstic-Mega'))).toBe('Meowstic-F-Mega')
   })
 })
 

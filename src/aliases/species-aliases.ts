@@ -92,9 +92,6 @@ export const speciesAliases = {
   Mamoswine: ['Mamo'],
   Maushold: ['Maus', 'Mouse'],
   Mawile: ['Maw'],
-  // Mega Meowstic is identical across genders; default the bare
-  // 'Meowstic-Mega' to the female form.
-  'Meowstic-F-Mega': ['Meowstic-Mega'],
   Metagross: ['Meta', 'Mgross'],
   Milotic: ['Milli', 'Milly', 'Milo'],
   Ninetales: ['Ninetails'],
