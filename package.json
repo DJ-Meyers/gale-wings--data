@@ -1,6 +1,6 @@
 {
   "name": "@dj-meyers/gale-wings",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Shared schemas, types, constants, and aliases for Gale Wings (zod schemas, derived domain types, regulation data, and alias maps).",
   "private": false,
   "type": "module",
@@ -60,7 +60,7 @@
     "@pkmn/data": "^0.11.2",
     "@pkmn/dex": "^0.11.2",
     "@pkmn/mods": "^0.11.2",
-    "@smogon/calc": "^0.11.0",
+    "@smogon/calc": "^0.12.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {

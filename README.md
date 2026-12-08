@@ -21,6 +21,29 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.1.0
+
+- **Bump `@smogon/calc` to `^0.12.0`.** `computeDamage` now applies
+  **Aura Guard** (Lucario-Mega-Z): contact moves deal half damage. On
+  `0.11.0` the ability was unknown and had no effect. No API change in the
+  `calc` entry point.
+- **`toID` export from `@dj-meyers/gale-wings/aliases`.** The id normalizer
+  that keys every alias map. With this export and the existing `gen` export
+  from `@dj-meyers/gale-wings/calc`, consumers need no direct `@smogon/calc`
+  dependency: the data package alone sets the calc version. A consumer that
+  keeps a direct dependency must hold it at `^0.12.0`, or two copies of the
+  calc are installed.
+- **Known issues (accepted).** `0.12.0` predates Regulation M-D. Upstream
+  `smogon/damage-calc` has the fixes (#866), but no npm release has them
+  yet. Tests in `compute-damage.test.ts` pin the current behavior and fail
+  when a calc release changes it.
+  - **Special Order** (Tatsugiri-Curly-Mega) does not get its +1 Sp. Atk.
+    Workaround: type the boost, for example `+1 MTatsu Muddy Water`.
+  - **Toxic Boost** (Zangoose) uses the old 1.5x multiplier. Champions
+    v1.3.0 changed it to 2.0x. No workaround.
+  - The other December 2026 ability changes (permanent Flash Fire on Megas,
+    Stalwart) are also absent.
+
 ### 4.0.0
 
 - **VGC 2026 Regulation Set M-D** (live 2026-12-02 to 2027-03-03 UTC,
