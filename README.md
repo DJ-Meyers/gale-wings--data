@@ -26,19 +26,19 @@ See `.github/workflows/publish.yml`.
 - **VGC 2026 Regulation Set M-D** (live 2026-12-02 to 2027-03-03 UTC,
   Champions v1.3.0). Adds `vgc2026_MD` as a sibling export of `vgc2026_MC`
   and re-points `currentRegulation` at it. M-D is a strict superset of M-C:
-  every M-C species and item stays legal, plus 32 species entries and 12
-  items. New species (26 base entries): Heatran, Latias, Latios, Dondozo,
-  Tatsugiri (Curly), Tatsugiri-Droopy, Tatsugiri-Stretchy, Greninja-Bond
-  (Battle Bond), Regirock, Regice, Registeel, Regieleki, Regidrago,
+  every M-C species and item stays legal, plus 28 species entries and 12
+  items. New species (24 base entries): Heatran, Latias, Latios, Dondozo,
+  Tatsugiri, Greninja-Bond (Battle Bond), Regirock, Regice, Registeel, Regieleki, Regidrago,
   Regigigas, Cobalion, Terrakion, Virizion, Porygon-Z, Flygon, Grumpig,
-  Zangoose, Seviper, Kecleon, Cryogonal, Flamigo, Grafaiai. New Megas (6
-  entries, 4 stones): Heatran-Mega (Water Compaction), Latias-Mega,
-  Latios-Mega, and Tatsugiri-Curly/Droopy/Stretchy-Mega (Special Order,
-  all three use Tatsugirinite). New items: Choice Band, Choice Specs,
+  Zangoose, Seviper, Kecleon, Cryogonal, Flamigo, Grafaiai. New Megas (4):
+  Heatran-Mega (Water Compaction), Latias-Mega, Latios-Mega, and
+  Tatsugiri-Curly-Mega (Special Order). Upstream also un-flags
+  Tatsugiri-Droopy, Tatsugiri-Stretchy, and their two Megas. They are
+  identical in battle to the Curly form and are left out on purpose. New items: Choice Band, Choice Specs,
   Assault Vest, Weakness Policy, Toxic Orb, Flame Orb, Mirror Herb,
   Adrenaline Orb, Heatranite, Latiasite, Latiosite, Tatsugirinite. The
   delta is derived from the Showdown commit `273d6e76` ("Implement
-  Champions v1.3.0 data"). Porygon2 stays illegal. 32 curated species
+  Champions v1.3.0 data"). Porygon2 stays illegal. 28 curated species
   defaults added on top of M-C's 114 (hand-curated; no defaults CSV).
   **Breaking:** anything inferred off `currentRegulation.legalSpecies` /
   `.legalItems` widens to the M-D literal unions (`Vgc2026_MDSpecies` /
@@ -61,14 +61,18 @@ See `.github/workflows/publish.yml`.
   a Mega reverts to. Those two Megas revert to formes that hold no learnset
   themselves, so the result was empty. The walk is now recursive
   (Mega → Droopy/Stretchy → base Tatsugiri).
-- **Sprite manifest refresh** to `smogon/sprites@5eb182dd`. Adds the 32
-  M-D entries.
+- **Sprite manifest refresh** to `smogon/sprites@5eb182dd`. Adds the M-D
+  sprites.
 - **Alias updates.** Species: Dozo, Tatsu/Giri, Tran, PZ/PoryZ/Pory-Z,
-  Eleki, Drago, Gigas, Terrak, Zang, Mingo, Graf, Kec, and bare
-  `Tatsugiri-Mega` / `Tatsu-Mega` → Tatsugiri-Curly-Mega. Cobalion gets no
-  `Coba` alias (reserved for Coba Berry). Items: WP/Policy, FOrb, TOrb,
-  AOrb, MHerb. `band`, `specs`, `vest`, and `av` existed already and
-  resolve now that the items are legal.
+  Eleki, Drago, Gigas, Terrak, Zang/Goose, Migo/Flamingo, Kec. Cobalion
+  gets no `Coba` alias (reserved for Coba Berry). Items: WP, FOrb, TOrb,
+  AOrb. `band`, `specs`, `vest`, and `av` existed already and resolve now
+  that the items are legal.
+- **Removed aliases.** `Zarchomp` (Garchomp-Mega-Z) and `Zucario` /
+  `LucarioZ` / `LucZ` (Lucario-Mega-Z): mega shorthands belong to the api
+  parser's mega-shorthand builder, and curated rows collide with it. For
+  the same reason Mega Tatsugiri gets no curated alias. `plate` no longer
+  resolves to Life Orb.
 - **Not included:** `@smogon/calc` stays at `^0.11.0`, so damage results
   do not yet reflect the December ability changes (Toxic Boost, permanent
   Flash Fire on Megas, Stalwart) or Special Order.

@@ -92,9 +92,6 @@ describe('M-C species aliases', () => {
     ['Sir', 'Sirfetch’d'],
     ['ZAbsol', 'Absol-Mega-Z'],
     ['AbsolZ', 'Absol-Mega-Z'],
-    ['LucZ', 'Lucario-Mega-Z'],
-    ['Zucario', 'Lucario-Mega-Z'],
-    ['Zarchomp', 'Garchomp-Mega-Z'],
     ['indd-f', 'Indeedee-F'],
     ['Squawk', 'Squawkabilly'],
   ] as const)('resolves %s to %s', (alias, canonical) => {
@@ -124,7 +121,6 @@ describe('M-D species aliases', () => {
     ['Dozo', 'Dondozo'],
     ['Tatsu', 'Tatsugiri'],
     ['Giri', 'Tatsugiri'],
-    ['Tatsugiri-Mega', 'Tatsugiri-Curly-Mega'],
     ['Tran', 'Heatran'],
     ['PZ', 'Porygon-Z'],
     ['Pory-Z', 'Porygon-Z'],
@@ -133,8 +129,9 @@ describe('M-D species aliases', () => {
     ['Gigas', 'Regigigas'],
     ['Terrak', 'Terrakion'],
     ['Zang', 'Zangoose'],
-    ['Mingo', 'Flamigo'],
-    ['Graf', 'Grafaiai'],
+    ['Migo', 'Flamigo'],
+    ['Flamingo', 'Flamigo'],
+    ['Goose', 'Zangoose'],
     ['Kec', 'Kecleon'],
   ] as const)('resolves %s to %s', (alias, canonical) => {
     expect(SPECIES_ALIASES.get(toID(alias))).toBe(canonical)
@@ -147,9 +144,15 @@ describe('M-D species aliases', () => {
     expect(ITEM_ALIASES.get(toID('coba'))).toBe('Coba Berry')
   })
 
-  it('resolves the bare Mega Tatsugiri name through the dex', () => {
-    expect(getSpecies('Tatsugiri-Mega').name).toBe('Tatsugiri-Curly-Mega')
-  })
+  // Mega shorthands (MTatsu, TatsuM, Zarchomp-style Z forms, …) belong to the
+  // api parser's mega-shorthand builder. A curated row here would collide
+  // with it, so the Z-Megas and Mega Tatsugiri get none.
+  it.each(['Zarchomp', 'Zucario', 'LucZ', 'Tatsugiri-Mega', 'Tatsu-Mega'])(
+    'does NOT curate the mega shorthand %s',
+    (alias) => {
+      expect(SPECIES_ALIASES.get(toID(alias))).toBeUndefined()
+    },
+  )
 })
 
 describe('M-D item aliases', () => {
@@ -158,11 +161,9 @@ describe('M-D item aliases', () => {
     ['specs', 'Choice Specs'],
     ['av', 'Assault Vest'],
     ['WP', 'Weakness Policy'],
-    ['Policy', 'Weakness Policy'],
     ['FOrb', 'Flame Orb'],
     ['TOrb', 'Toxic Orb'],
     ['AOrb', 'Adrenaline Orb'],
-    ['MHerb', 'Mirror Herb'],
     // Bare 'orb' stays with Life Orb.
     ['orb', 'Life Orb'],
   ] as const)('resolves %s to %s', (alias, canonical) => {

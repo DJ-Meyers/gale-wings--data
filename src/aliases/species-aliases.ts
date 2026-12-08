@@ -52,10 +52,9 @@ export const speciesAliases = {
   Excadrill: ['Exca', 'Drill'],
   Farigiraf: ['Fari', 'Farig', 'giraf'],
   Feraligatr: ['Gator', 'gatr'],
-  Flamigo: ['Mingo'],
+  Flamigo: ['Migo', 'Flamingo'],
   Froslass: ['Fross', 'Fros', 'Lass'],
   Garchomp: ['Chomp'],
-  'Garchomp-Mega-Z': ['Zarchomp'],
   Gardevoir: ['Gard', 'Garde'],
   Garganacl: ['Garg'],
   Gholdengo: ['Gold', 'Ghold'],
@@ -69,7 +68,6 @@ export const speciesAliases = {
     'Hisui-Goodra',
     'Goodra Hisuian',
   ],
-  Grafaiai: ['Graf'],
   Grapploct: ['Oct'],
   Greninja: ['Gren'],
   Grimmsnarl: ['Grimm', 'Grim'],
@@ -88,7 +86,6 @@ export const speciesAliases = {
   'Kommo-o': ['Kommo', 'komo', 'komoo', 'komo o', 'komo-o'],
   Krookodile: ['Krook'],
   Lopunny: ['bunny'],
-  'Lucario-Mega-Z': ['Zucario', 'LucarioZ', 'LucZ'],
   Luxray: ['Lux'],
   Mabosstiff: ['Mabostiff', 'Bosstiff'],
   Machamp: ['Champ'],
@@ -214,9 +211,6 @@ export const speciesAliases = {
   Sylveon: ['Sylv'],
   Talonflame: ['Talon'],
   Tatsugiri: ['Tatsu', 'Giri'],
-  // The three Mega Tatsugiri forms are identical in battle; default the bare
-  // 'Tatsugiri-Mega' to the Curly form (the base Tatsugiri).
-  'Tatsugiri-Curly-Mega': ['Tatsugiri-Mega', 'Tatsu-Mega'],
   'Tauros-Paldea-Aqua': [
     'Tauros-Water',
     'Tauros-PA',
@@ -270,7 +264,7 @@ export const speciesAliases = {
   Whimsicott: ['Whims'],
   Wigglytuff: ['Wiggly', 'Tuff'],
   Wyrdeer: ['Wyrd'],
-  Zangoose: ['Zang'],
+  Zangoose: ['Zang', 'Goose'],
   Zoroark: ['Zorark', 'Zoro'],
   'Zoroark-Hisui': [
     'Zoroark-H',

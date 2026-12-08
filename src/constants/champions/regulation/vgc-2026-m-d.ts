@@ -13,8 +13,10 @@
 // generated delta in `../showdown-patch` is empty at the pinned SHA).
 // Notes confirmed there:
 //   - Greninja-Bond (Battle Bond) is its own legal entry beside Greninja.
-//   - All three Tatsugiri forms and their three Megas are separate entries
-//     (one stone, Tatsugirinite).
+//   - Tatsugiri is listed once (the base Curly form) with one Mega,
+//     Tatsugiri-Curly-Mega. Upstream also un-flags the Droopy and Stretchy
+//     forms and their Megas, but they are identical in battle, so they are
+//     left out on purpose.
 //   - Porygon-Z is legal. Porygon2 stays isNonstandard:'Past'.
 
 import type { Regulation } from '~/types/champions/regulation'
@@ -55,10 +57,6 @@ export const m_d_additions = {
     'Seviper',
     'Tatsugiri',
     'Tatsugiri-Curly-Mega',
-    'Tatsugiri-Droopy',
-    'Tatsugiri-Droopy-Mega',
-    'Tatsugiri-Stretchy',
-    'Tatsugiri-Stretchy-Mega',
     'Terrakion',
     'Virizion',
     'Zangoose',

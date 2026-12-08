@@ -246,8 +246,6 @@ describe('Champions megas legality', () => {
     'Latios-Mega',
     'Heatran-Mega',
     'Tatsugiri-Curly-Mega',
-    'Tatsugiri-Droopy-Mega',
-    'Tatsugiri-Stretchy-Mega',
   ])('should list %s in vgc2026_MD.legalSpecies', (name) => {
     expect(vgc2026_MD.legalSpecies).toContain(name)
   })

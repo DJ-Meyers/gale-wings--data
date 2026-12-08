@@ -388,8 +388,8 @@ describe('vgc2026_MD regulation', () => {
     )
   })
 
-  it('should add 32 species entries and 12 items over M-C', () => {
-    expect(m_d_additions.species).toHaveLength(32)
+  it('should add 28 species entries and 12 items over M-C', () => {
+    expect(m_d_additions.species).toHaveLength(28)
     expect(m_d_additions.items).toHaveLength(12)
   })
 
@@ -426,17 +426,21 @@ describe('vgc2026_MD regulation', () => {
     }
   })
 
-  // Each Tatsugiri form and its Mega is a separate dex entry (one stone).
+  it.each(['Tatsugiri', 'Tatsugiri-Curly-Mega', 'Greninja-Bond'])(
+    'should list forme %s',
+    (name) => {
+      expect(vgc2026_MD.legalSpecies).toContain(name)
+    },
+  )
+
+  // Legal upstream but identical in battle to the Curly form: left out.
   it.each([
-    'Tatsugiri',
     'Tatsugiri-Droopy',
     'Tatsugiri-Stretchy',
-    'Tatsugiri-Curly-Mega',
     'Tatsugiri-Droopy-Mega',
     'Tatsugiri-Stretchy-Mega',
-    'Greninja-Bond',
-  ])('should list forme %s', (name) => {
-    expect(vgc2026_MD.legalSpecies).toContain(name)
+  ])('should NOT list the duplicate Tatsugiri forme %s', (name) => {
+    expect(vgc2026_MD.legalSpecies).not.toContain(name)
   })
 
   // Still isNonstandard:'Past' upstream at the pinned SHA.
