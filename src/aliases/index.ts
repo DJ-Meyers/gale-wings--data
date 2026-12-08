@@ -28,3 +28,9 @@ export type FieldConditionAliasTarget = keyof typeof fieldConditionAliases
 
 // Raw canonical → aliases (for clients doing autocomplete / display).
 export { itemAliases, speciesAliases, moveAliases, fieldConditionAliases }
+
+// The id normalizer every alias map above is keyed by ("Rocky Helmet" →
+// "rockyhelmet"). Re-exported so consumers look aliases up with the exact
+// function that built the keys, and need no direct @smogon/calc dependency
+// (the data package owns the calc version).
+export { toID }

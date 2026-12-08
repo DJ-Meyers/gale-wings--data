@@ -26,8 +26,13 @@ See `.github/workflows/publish.yml`.
 - **Bump `@smogon/calc` to `^0.12.0`.** `computeDamage` now applies
   **Aura Guard** (Lucario-Mega-Z): contact moves deal half damage. On
   `0.11.0` the ability was unknown and had no effect. No API change in the
-  `calc` entry point. Consumers that import `@smogon/calc` directly must
-  also move to `^0.12.0`, or two copies of the calc are installed.
+  `calc` entry point.
+- **`toID` export from `@dj-meyers/gale-wings/aliases`.** The id normalizer
+  that keys every alias map. With this export and the existing `gen` export
+  from `@dj-meyers/gale-wings/calc`, consumers need no direct `@smogon/calc`
+  dependency: the data package alone sets the calc version. A consumer that
+  keeps a direct dependency must hold it at `^0.12.0`, or two copies of the
+  calc are installed.
 - **Known issues (accepted).** `0.12.0` predates Regulation M-D. Upstream
   `smogon/damage-calc` has the fixes (#866), but no npm release has them
   yet. Tests in `compute-damage.test.ts` pin the current behavior and fail

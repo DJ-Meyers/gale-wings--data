@@ -1,4 +1,4 @@
-import { toID } from '@smogon/calc'
+import { toID as calcToID } from '@smogon/calc'
 import { describe, expect, it } from 'vitest'
 
 import { getSpecies } from '~/dex'
@@ -10,7 +10,17 @@ import {
   moveAliases,
   SPECIES_ALIASES,
   speciesAliases,
+  toID,
 } from './index'
+
+describe('toID re-export', () => {
+  it('is the @smogon/calc normalizer that keys the alias maps', () => {
+    expect(toID).toBe(calcToID)
+    expect(toID('Rocky Helmet')).toBe('rockyhelmet')
+    expect(toID('Farfetch’d')).toBe('farfetchd')
+    expect(toID('Porygon-Z')).toBe('porygonz')
+  })
+})
 
 // A single alias ID resolving to two different canonical names is a silent
 // bug: the Map keeps whichever entry was inserted last. Guard every alias map
