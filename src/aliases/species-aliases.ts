@@ -1,7 +1,6 @@
 import type { AllSpeciesName } from '~/types/champions/regulation'
 
 export const speciesAliases = {
-  'Absol-Mega-Z': ['ZAbsol', 'AbsolZ'],
   Aerodactyl: ['Aero'],
   Aggron: ['The Wall'],
   Alakazam: ['Zam'],

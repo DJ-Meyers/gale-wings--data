@@ -68,8 +68,8 @@ See `.github/workflows/publish.yml`.
   gets no `Coba` alias (reserved for Coba Berry). Items: WP, FOrb, TOrb,
   AOrb. `band`, `specs`, `vest`, and `av` existed already and resolve now
   that the items are legal.
-- **Removed aliases.** `Zarchomp` (Garchomp-Mega-Z) and `Zucario` /
-  `LucarioZ` / `LucZ` (Lucario-Mega-Z): mega shorthands belong to the api
+- **Removed aliases.** `ZAbsol` / `AbsolZ` (Absol-Mega-Z), `Zarchomp`
+  (Garchomp-Mega-Z), and `Zucario` / `LucarioZ` / `LucZ` (Lucario-Mega-Z): mega shorthands belong to the api
   parser's mega-shorthand builder, and curated rows collide with it. For
   the same reason Mega Tatsugiri gets no curated alias. `plate` no longer
   resolves to Life Orb.

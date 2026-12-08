@@ -90,8 +90,6 @@ describe('M-C species aliases', () => {
     ['Bax', 'Baxcalibur'],
     ['Mence', 'Salamence'],
     ['Sir', 'Sirfetch’d'],
-    ['ZAbsol', 'Absol-Mega-Z'],
-    ['AbsolZ', 'Absol-Mega-Z'],
     ['indd-f', 'Indeedee-F'],
     ['Squawk', 'Squawkabilly'],
   ] as const)('resolves %s to %s', (alias, canonical) => {
@@ -147,7 +145,15 @@ describe('M-D species aliases', () => {
   // Mega shorthands (MTatsu, TatsuM, Zarchomp-style Z forms, …) belong to the
   // api parser's mega-shorthand builder. A curated row here would collide
   // with it, so the Z-Megas and Mega Tatsugiri get none.
-  it.each(['Zarchomp', 'Zucario', 'LucZ', 'Tatsugiri-Mega', 'Tatsu-Mega'])(
+  it.each([
+    'ZAbsol',
+    'AbsolZ',
+    'Zarchomp',
+    'Zucario',
+    'LucZ',
+    'Tatsugiri-Mega',
+    'Tatsu-Mega',
+  ])(
     'does NOT curate the mega shorthand %s',
     (alias) => {
       expect(SPECIES_ALIASES.get(toID(alias))).toBeUndefined()
