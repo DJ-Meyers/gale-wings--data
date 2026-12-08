@@ -3,6 +3,7 @@ import type { AllItemName } from '~/types/champions/regulation'
 
 // Hand-curated aliases for non-berry items. Berries are derived below.
 const curatedItemAliases = {
+  'Adrenaline Orb': ['AOrb'],
   'Air Balloon': ['Balloon'],
   'Assault Vest': ['vest', 'av'],
   'Big Root': ['Root', 'BRoot'],
@@ -18,6 +19,7 @@ const curatedItemAliases = {
   'Electric Seed': ['ESeed'],
   'Expert Belt': ['Expert', 'EBelt'],
   'Fairy Feather': ['feather', 'FF'],
+  'Flame Orb': ['FOrb'],
   'Focus Sash': ['sash'],
   'Grassy Seed': ['GSeed'],
   'Hard Stone': ['stone'],
@@ -32,6 +34,7 @@ const curatedItemAliases = {
   'Metal Coat': ['MC'],
   Metronome: ['Nome'],
   'Miracle Seed': ['MS'],
+  'Mirror Herb': ['MHerb'],
   'Misty Seed': ['MSeed'],
   'Muscle Band': ['MBand'],
   'Mystic Water': ['MW'],
@@ -48,7 +51,9 @@ const curatedItemAliases = {
   'Silver Powder': ['powder'],
   'Smooth Rock': ['SRock', 'Smooth'],
   'Terrain Extender': ['Extender'],
+  'Toxic Orb': ['TOrb'],
   'Twisted Spoon': ['spoon'],
+  'Weakness Policy': ['WP', 'Policy'],
   'Wide Lens': ['WLens'],
   'Wise Glasses': ['WGlasses'],
   'Zoom Lens': ['ZLens', 'Zoom'],

@@ -119,6 +119,57 @@ describe('M-C species aliases', () => {
   })
 })
 
+describe('M-D species aliases', () => {
+  it.each([
+    ['Dozo', 'Dondozo'],
+    ['Tatsu', 'Tatsugiri'],
+    ['Giri', 'Tatsugiri'],
+    ['Tatsugiri-Mega', 'Tatsugiri-Curly-Mega'],
+    ['Tran', 'Heatran'],
+    ['PZ', 'Porygon-Z'],
+    ['Pory-Z', 'Porygon-Z'],
+    ['Eleki', 'Regieleki'],
+    ['Drago', 'Regidrago'],
+    ['Gigas', 'Regigigas'],
+    ['Terrak', 'Terrakion'],
+    ['Zang', 'Zangoose'],
+    ['Mingo', 'Flamigo'],
+    ['Graf', 'Grafaiai'],
+    ['Kec', 'Kecleon'],
+  ] as const)('resolves %s to %s', (alias, canonical) => {
+    expect(SPECIES_ALIASES.get(toID(alias))).toBe(canonical)
+  })
+
+  // 'coba' is the derived shorthand for Coba Berry, and item aliases run
+  // before species aliases in the parser, so Cobalion gets no 'Coba' alias.
+  it('leaves coba to Coba Berry', () => {
+    expect(SPECIES_ALIASES.get(toID('coba'))).toBeUndefined()
+    expect(ITEM_ALIASES.get(toID('coba'))).toBe('Coba Berry')
+  })
+
+  it('resolves the bare Mega Tatsugiri name through the dex', () => {
+    expect(getSpecies('Tatsugiri-Mega').name).toBe('Tatsugiri-Curly-Mega')
+  })
+})
+
+describe('M-D item aliases', () => {
+  it.each([
+    ['band', 'Choice Band'],
+    ['specs', 'Choice Specs'],
+    ['av', 'Assault Vest'],
+    ['WP', 'Weakness Policy'],
+    ['Policy', 'Weakness Policy'],
+    ['FOrb', 'Flame Orb'],
+    ['TOrb', 'Toxic Orb'],
+    ['AOrb', 'Adrenaline Orb'],
+    ['MHerb', 'Mirror Herb'],
+    // Bare 'orb' stays with Life Orb.
+    ['orb', 'Life Orb'],
+  ] as const)('resolves %s to %s', (alias, canonical) => {
+    expect(ITEM_ALIASES.get(toID(alias))).toBe(canonical)
+  })
+})
+
 describe('Farfetch’d-line apostrophe forms', () => {
   // The canonical dex names use the typographic apostrophe (U+2019). Users
   // type the ASCII quote, and some pastes drop the apostrophe entirely —

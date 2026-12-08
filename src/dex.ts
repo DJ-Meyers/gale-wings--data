@@ -168,10 +168,12 @@ export const effectiveLearnset = (
   const isAdditiveForme = Object.keys(own).length < ADDITIVE_FORME_LEARNSET_MAX
   const base = baseFormeForLearnset(species)
   if (isAdditiveForme && base && base !== species.name) {
-    const baseId = dex.species.get(base)?.id
-    if (baseId) {
-      const baseLearnset = dex.data.Learnsets?.[baseId]?.learnset ?? {}
-      return filterFormatLegal({ ...baseLearnset, ...own })
+    // Recurse: the forme a Mega reverts to can itself hold no learnset
+    // (Tatsugiri-Droopy-Mega → Tatsugiri-Droopy → Tatsugiri). Each hop moves
+    // to a different, more basic forme, so the walk terminates.
+    const baseSpecies = dex.species.get(base)
+    if (baseSpecies?.exists) {
+      return filterFormatLegal({ ...effectiveLearnset(baseSpecies), ...own })
     }
   }
   return filterFormatLegal(own)

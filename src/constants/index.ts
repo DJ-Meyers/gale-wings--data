@@ -9,6 +9,7 @@ export {
   vgc2026_MA,
   vgc2026_MB,
   vgc2026_MC,
+  vgc2026_MD,
   type RegulationId,
   type Vgc2026_MAItem,
   type Vgc2026_MASpecies,
@@ -16,4 +17,6 @@ export {
   type Vgc2026_MBSpecies,
   type Vgc2026_MCItem,
   type Vgc2026_MCSpecies,
+  type Vgc2026_MDItem,
+  type Vgc2026_MDSpecies,
 } from './champions/regulation'

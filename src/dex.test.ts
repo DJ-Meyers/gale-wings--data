@@ -2,8 +2,19 @@ import { toID } from '@smogon/calc'
 import { describe, expect, it } from 'vitest'
 
 import { SPECIES_ALIASES } from './aliases'
-import { vgc2026_MA, vgc2026_MC } from './constants/champions/regulation'
-import { effectiveLearnset, getSpecies } from './dex'
+import {
+  vgc2026_MA,
+  vgc2026_MC,
+  vgc2026_MD,
+} from './constants/champions/regulation'
+import {
+  effectiveLearnset,
+  getAbilitiesOf,
+  getEffectiveMoveNamesOf,
+  getItem,
+  getMove,
+  getSpecies,
+} from './dex'
 
 describe('effectiveLearnset', () => {
   it('should return the base learnset for megas (own learnset is empty)', () => {
@@ -94,10 +105,9 @@ describe('Champions Mega species', () => {
 })
 
 describe('M-C Mega species patch', () => {
-  // The installed @pkmn/dex (0.10.11) carries stale pre-release Z-A abilities
-  // for the M-C Z-Megas; the generated showdown-patch Species overlay
-  // corrects them from Showdown master's pokedex at the pin. Stats/types/
-  // weights are identical upstream and flow through unpatched.
+  // @pkmn/dex 0.10.11 carried stale pre-release Z-A abilities for the M-C
+  // Z-Megas, corrected then by the showdown-patch Species overlay. @pkmn/dex
+  // 0.11.2 ships the correct values; these tests guard them either way.
   it('should resolve Absol-Mega-Z as Dark/Ghost with Sharpness', () => {
     const mega = getSpecies('absolmegaz')
     expect(mega.exists).toBe(true)
@@ -229,5 +239,101 @@ describe('Champions megas legality', () => {
     'Lucario-Mega-Z',
   ])('should list %s in vgc2026_MC.legalSpecies', (name) => {
     expect(vgc2026_MC.legalSpecies).toContain(name)
+  })
+
+  it.each([
+    'Latias-Mega',
+    'Latios-Mega',
+    'Heatran-Mega',
+    'Tatsugiri-Curly-Mega',
+    'Tatsugiri-Droopy-Mega',
+    'Tatsugiri-Stretchy-Mega',
+  ])('should list %s in vgc2026_MD.legalSpecies', (name) => {
+    expect(vgc2026_MD.legalSpecies).toContain(name)
+  })
+})
+
+describe('M-D species data', () => {
+  it.each([
+    ['Heatran-Mega', 'Water Compaction', 'Heatranite'],
+    ['Latias-Mega', 'Levitate', 'Latiasite'],
+    ['Latios-Mega', 'Levitate', 'Latiosite'],
+    ['Tatsugiri-Curly-Mega', 'Special Order', 'Tatsugirinite'],
+    ['Tatsugiri-Droopy-Mega', 'Special Order', 'Tatsugirinite'],
+    ['Tatsugiri-Stretchy-Mega', 'Special Order', 'Tatsugirinite'],
+  ])('should give %s the forced ability %s and stone %s', (name, ability, stone) => {
+    const mega = getSpecies(name)
+    expect(mega.exists).toBe(true)
+    expect(mega.isNonstandard).toBeNull()
+    expect(mega.abilities).toEqual({ 0: ability })
+    expect(mega.defaultAbility).toBe(ability)
+    expect(mega.requiredItem).toBe(stone)
+  })
+
+  // The Droopy and Stretchy Megas revert to a forme that itself holds no
+  // learnset (Tatsugiri-Droopy-Mega → Tatsugiri-Droopy → Tatsugiri), so the
+  // learnset walk must take both hops.
+  it.each([
+    'Tatsugiri-Droopy',
+    'Tatsugiri-Stretchy',
+    'Tatsugiri-Curly-Mega',
+    'Tatsugiri-Droopy-Mega',
+    'Tatsugiri-Stretchy-Mega',
+  ])('should give %s the base Tatsugiri learnset', (name) => {
+    const moves = getEffectiveMoveNamesOf(name)
+    expect(moves.toSorted()).toEqual(
+      getEffectiveMoveNamesOf('Tatsugiri').toSorted(),
+    )
+    expect(moves).toContain('Muddy Water')
+  })
+
+  it.each([
+    ['Dondozo', 'Order Up'],
+    ['Heatran', 'Magma Storm'],
+    ['Latias', 'Mist Ball'],
+    ['Latios', 'Luster Purge'],
+    ['Regidrago', 'Dragon Energy'],
+    ['Regieleki', 'Thunder Cage'],
+    ['Regigigas', 'Crush Grip'],
+    ['Porygon-Z', 'Conversion'],
+    ['Grafaiai', 'Doodle'],
+  ])('should let %s learn its M-D signature move %s', (species, move) => {
+    expect(getMove(move).isNonstandard).toBeNull()
+    expect(getEffectiveMoveNamesOf(species)).toContain(move)
+  })
+
+  it.each([
+    'Choice Band',
+    'Choice Specs',
+    'Assault Vest',
+    'Weakness Policy',
+    'Toxic Orb',
+    'Flame Orb',
+    'Mirror Herb',
+    'Adrenaline Orb',
+  ])('should un-flag item %s', (name) => {
+    expect(getItem(name).isNonstandard).toBeNull()
+  })
+
+  // December 2026 balance changes (Champions v1.3.0).
+  it('should carry the December 2026 move changes', () => {
+    expect(getMove('Rock Slide').accuracy).toBe(95)
+    expect(getMove('Rock Slide').secondary?.chance).toBe(20)
+    expect(getMove('Frost Breath').accuracy).toBe(100)
+    expect(getMove('Steel Wing').accuracy).toBe(100)
+    expect(getMove('Screech').accuracy).toBe(100)
+    expect(getMove('Metal Sound').accuracy).toBe(100)
+  })
+
+  it('should prefill every M-D addition with a learnable move and a real ability', () => {
+    for (const name of vgc2026_MD.legalSpecies) {
+      const species = getSpecies(name)
+      if (species.defaultMove) {
+        expect(getEffectiveMoveNamesOf(name), name).toContain(species.defaultMove)
+      }
+      if (species.defaultAbility) {
+        expect(getAbilitiesOf(name), name).toContain(species.defaultAbility)
+      }
+    }
   })
 })

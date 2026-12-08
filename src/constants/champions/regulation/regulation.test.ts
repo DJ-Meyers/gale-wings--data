@@ -8,9 +8,11 @@ import {
   vgc2026_MA,
   vgc2026_MB,
   vgc2026_MC,
+  vgc2026_MD,
 } from './index'
 import { m_b_additions } from './vgc-2026-m-b'
 import { m_c_additions } from './vgc-2026-m-c'
+import { m_d_additions } from './vgc-2026-m-d'
 
 describe('vgc2026_MA regulation', () => {
   it('should satisfy the regulation schema', () => {
@@ -350,6 +352,146 @@ describe('vgc2026_MC speciesDefaults', () => {
   })
 })
 
+describe('vgc2026_MD regulation', () => {
+  it('should satisfy the regulation schema', () => {
+    expect(() => regulationSchema.parse(vgc2026_MD)).not.toThrow()
+  })
+
+  it('should have the expected id and name', () => {
+    expect(vgc2026_MD.id).toBe('vgc2026_MD')
+    expect(vgc2026_MD.name).toBe('VGC 2026 Regulation Set M-D')
+  })
+
+  it('should only legalise mega-evolution', () => {
+    expect(vgc2026_MD.legalMechanics).toEqual(['mega-evolution'])
+  })
+
+  it('should have sorted, unique legal species and items', () => {
+    const speciesSorted = [...vgc2026_MD.legalSpecies].toSorted()
+    const itemsSorted = [...vgc2026_MD.legalItems].toSorted()
+    expect([...vgc2026_MD.legalSpecies]).toEqual(speciesSorted)
+    expect([...vgc2026_MD.legalItems]).toEqual(itemsSorted)
+    expect(new Set(vgc2026_MD.legalSpecies).size).toBe(
+      vgc2026_MD.legalSpecies.length,
+    )
+    expect(new Set(vgc2026_MD.legalItems).size).toBe(
+      vgc2026_MD.legalItems.length,
+    )
+  })
+
+  it('should have sorted m_d_additions (source-of-truth delta)', () => {
+    expect([...m_d_additions.species]).toEqual(
+      [...m_d_additions.species].toSorted(),
+    )
+    expect([...m_d_additions.items]).toEqual(
+      [...m_d_additions.items].toSorted(),
+    )
+  })
+
+  it('should add 32 species entries and 12 items over M-C', () => {
+    expect(m_d_additions.species).toHaveLength(32)
+    expect(m_d_additions.items).toHaveLength(12)
+  })
+
+  it('should not duplicate M-C entries in m_d_additions', () => {
+    const mcSpecies = new Set<string>(vgc2026_MC.legalSpecies)
+    const mcItems = new Set<string>(vgc2026_MC.legalItems)
+    expect(m_d_additions.species.filter((s) => mcSpecies.has(s))).toEqual([])
+    expect(m_d_additions.items.filter((i) => mcItems.has(i))).toEqual([])
+  })
+
+  it('should preserve literal-union typing through destructuring', () => {
+    const { legalSpecies, legalItems } = vgc2026_MD
+    const _species: 'Heatran' = legalSpecies.includes('Heatran' as never)
+      ? 'Heatran'
+      : 'Heatran'
+    const _item: 'Assault Vest' = legalItems.includes('Assault Vest' as never)
+      ? 'Assault Vest'
+      : 'Assault Vest'
+    expect(_species).toBe('Heatran')
+    expect(_item).toBe('Assault Vest')
+  })
+
+  it('should be a superset of vgc2026_MC legal species', () => {
+    const mdSpecies = new Set<string>(vgc2026_MD.legalSpecies)
+    for (const species of vgc2026_MC.legalSpecies) {
+      expect(mdSpecies.has(species)).toBe(true)
+    }
+  })
+
+  it('should be a superset of vgc2026_MC legal items', () => {
+    const mdItems = new Set<string>(vgc2026_MD.legalItems)
+    for (const item of vgc2026_MC.legalItems) {
+      expect(mdItems.has(item)).toBe(true)
+    }
+  })
+
+  // Each Tatsugiri form and its Mega is a separate dex entry (one stone).
+  it.each([
+    'Tatsugiri',
+    'Tatsugiri-Droopy',
+    'Tatsugiri-Stretchy',
+    'Tatsugiri-Curly-Mega',
+    'Tatsugiri-Droopy-Mega',
+    'Tatsugiri-Stretchy-Mega',
+    'Greninja-Bond',
+  ])('should list forme %s', (name) => {
+    expect(vgc2026_MD.legalSpecies).toContain(name)
+  })
+
+  // Still isNonstandard:'Past' upstream at the pinned SHA.
+  it.each(['Porygon2', 'Greninja-Ash', 'Keldeo', 'Regigigas-Mega'])(
+    'should NOT include %s in legalSpecies',
+    (name) => {
+      expect(vgc2026_MD.legalSpecies).not.toContain(name)
+    },
+  )
+})
+
+describe('vgc2026_MD speciesDefaults', () => {
+  it('should curate a known signature spread (Dondozo)', () => {
+    expect(vgc2026_MD.speciesDefaults.Dondozo).toEqual({
+      nature: 'Adamant',
+      move: 'Order Up',
+      ability: 'Unaware',
+    })
+  })
+
+  it('should curate a Mega default without an ability (Heatran-Mega)', () => {
+    expect(vgc2026_MD.speciesDefaults['Heatran-Mega']).toEqual({
+      nature: 'Modest',
+      move: 'Heat Wave',
+    })
+  })
+
+  it('should curate a default for every M-D addition', () => {
+    const defaults: Regulation['speciesDefaults'] = vgc2026_MD.speciesDefaults
+    for (const species of m_d_additions.species) {
+      expect(defaults[species], species).toBeDefined()
+    }
+  })
+
+  it('should carry M-C defaults forward verbatim (Rillaboom)', () => {
+    expect(vgc2026_MD.speciesDefaults.Rillaboom).toEqual(
+      vgc2026_MC.speciesDefaults.Rillaboom,
+    )
+  })
+
+  it('should only reference legal species', () => {
+    for (const key of Object.keys(vgc2026_MD.speciesDefaults)) {
+      expect(vgc2026_MD.legalSpecies).toContain(key)
+    }
+  })
+
+  it('should reject a defaults entry with an unknown nature', () => {
+    const bad = {
+      ...vgc2026_MD,
+      speciesDefaults: { Heatran: { nature: 'Hyper', move: 'Heat Wave' } },
+    }
+    expect(() => regulationSchema.parse(bad)).toThrow()
+  })
+})
+
 describe('regulations registry', () => {
   it('should expose vgc2026_MA via the registry', () => {
     expect(regulations.vgc2026_MA).toBe(vgc2026_MA)
@@ -363,8 +505,12 @@ describe('regulations registry', () => {
     expect(regulations.vgc2026_MC).toBe(vgc2026_MC)
   })
 
-  it('should point currentRegulation at vgc2026_MC', () => {
-    expect(currentRegulation).toBe(vgc2026_MC)
+  it('should expose vgc2026_MD via the registry', () => {
+    expect(regulations.vgc2026_MD).toBe(vgc2026_MD)
+  })
+
+  it('should point currentRegulation at vgc2026_MD', () => {
+    expect(currentRegulation).toBe(vgc2026_MD)
   })
 
   it('should reject an unknown mechanic', () => {
