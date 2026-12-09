@@ -58,6 +58,85 @@ describe('computeDamage', () => {
     expect(typeof r!.desc).toBe('string')
   })
 
+  describe('moveType', () => {
+    const mon = (
+      species: ChampionsPokemon['species'],
+      ability: string,
+    ): ChampionsPokemon => ({
+      species,
+      nature: 'Modest',
+      ability,
+      item: 'Leftovers',
+      statPoints: { hp: 0, atk: 0, def: 0, spa: 32, spd: 0, spe: 0 },
+      moves: [],
+    })
+    const typeOf = (
+      attacker: ChampionsPokemon,
+      move: string,
+      field: FieldConditions = emptyField,
+      defender: ChampionsPokemon = incineroar,
+    ) =>
+      computeDamage(
+        { pokemon: attacker, params: baseParams },
+        { pokemon: defender, params: baseParams },
+        move,
+        field,
+      )?.moveType
+
+    it('is the dex type when nothing changes it', () => {
+      expect(typeOf(floette, 'Moonblast')).toBe('Fairy')
+    })
+
+    it('follows an -ate ability', () => {
+      expect(typeOf(mon('Sylveon', 'Pixilate'), 'Hyper Voice')).toBe('Fairy')
+      expect(typeOf(mon('Sylveon', 'Cute Charm'), 'Hyper Voice')).toBe(
+        'Normal',
+      )
+    })
+
+    it('follows Weather Ball in weather', () => {
+      const torkoal = mon('Torkoal', 'Drought')
+      expect(typeOf(torkoal, 'Weather Ball', { weather: 'Sun' })).toBe('Fire')
+      expect(typeOf(torkoal, 'Weather Ball')).toBe('Normal')
+    })
+
+    it.each([
+      ['Electric', 'Electric'],
+      ['Grassy', 'Grass'],
+      ['Misty', 'Fairy'],
+      ['Psychic', 'Psychic'],
+    ] as const)(
+      'follows Terrain Pulse in %s Terrain for a grounded attacker',
+      (terrain, type) => {
+        const sylveon = mon('Sylveon', 'Cute Charm')
+        expect(typeOf(sylveon, 'Terrain Pulse', { terrain })).toBe(type)
+      },
+    )
+
+    it('keeps Terrain Pulse Normal without terrain or when not grounded', () => {
+      expect(typeOf(mon('Sylveon', 'Cute Charm'), 'Terrain Pulse')).toBe(
+        'Normal',
+      )
+      // A Flying type is not grounded, so the terrain does not apply.
+      const talonflame = mon('Talonflame', 'Flame Body')
+      expect(
+        typeOf(talonflame, 'Terrain Pulse', { terrain: 'Electric' }),
+      ).toBe('Normal')
+    })
+
+    it('is set on an immune (no-damage) hit', () => {
+      const gengar = mon('Gengar', 'Cursed Body')
+      const r = computeDamage(
+        { pokemon: mon('Sylveon', 'Cute Charm'), params: baseParams },
+        { pokemon: gengar, params: baseParams },
+        'Hyper Voice',
+        emptyField,
+      )
+      expect(r!.range[1]).toBe(0)
+      expect(r!.moveType).toBe('Normal')
+    })
+  })
+
   it('returns null for an unknown species', () => {
     // species is intentionally invalid; the schema literal union won't
     // accept it, so cast through unknown to bypass the type narrowing.
