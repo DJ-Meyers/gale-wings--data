@@ -1,5 +1,6 @@
 import { Field, Move, type Pokemon, calculate, toID } from '@smogon/calc'
 
+import type { PokemonType } from '../constants/types.js'
 import type {
   CalcParameters,
   ChampionsPokemon,
@@ -48,6 +49,10 @@ export type DamageCalcResult = {
   range: [number, number]
   koChance: string
   defenderMaxHp: number
+  // The type the move had when it hit, after the calc applied type changes:
+  // Weather Ball in weather, -ate abilities, Normalize, Liquid Voice, Tera
+  // Blast, and more. Undefined only for the calc's typeless '???'.
+  moveType: PokemonType | undefined
 }
 
 // Paradox abilities (Protosynthesis, Quark Drive) activate from weather
@@ -189,11 +194,15 @@ export const computeDamage = (
     const result = calculate(gen, atkPoke, defPoke, move, calcField)
     const range = result.range() as [number, number]
     const defenderMaxHp = defPoke.maxHP()
+    // calculate() runs on a copy of the move and writes the final type to
+    // that copy, which the result keeps. The input `move` keeps its dex type.
+    const finalType = result.move.type
+    const moveType = finalType === '???' ? undefined : finalType
 
     // Immunities (no-damage hits) make @smogon/calc's desc() and kochance()
     // throw, so short-circuit before calling them.
     if (range[1] === 0) {
-      return { desc: '', range, koChance: '', defenderMaxHp }
+      return { desc: '', range, koChance: '', defenderMaxHp, moveType }
     }
 
     return {
@@ -201,6 +210,7 @@ export const computeDamage = (
       range,
       koChance: result.kochance()?.text ?? '',
       defenderMaxHp,
+      moveType,
     }
   } catch {
     return null

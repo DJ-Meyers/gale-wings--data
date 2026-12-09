@@ -21,6 +21,16 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.2.0
+
+- **`moveType` on `DamageCalcResult`.** `computeDamage` now returns the
+  type that the move had when it hit, after `@smogon/calc` applied its type
+  changes: Weather Ball in weather, the -ate abilities, Normalize, Liquid
+  Voice, Tera Blast, and more. For example, Pixilate Hyper Voice gives
+  `'Fairy'`. The value comes from the calc result (`result.move.type`), so
+  it always agrees with the damage numbers. It is `undefined` only for the
+  calc's typeless `'???'`. Immune (no-damage) results carry it too.
+
 ### 4.1.1
 
 - **M-D default moves revised.** Cobalion and Regirock now default to
