@@ -137,6 +137,60 @@ describe('computeDamage', () => {
     })
   })
 
+  // @smogon/calc stops at the immunity check before it records the setup,
+  // so computeDamage rebuilds it from a typeless run of the same calc.
+  describe('desc on an immune hit', () => {
+    const dondozo: ChampionsPokemon = {
+      species: 'Dondozo',
+      nature: 'Adamant',
+      ability: 'Unaware',
+      item: 'Leftovers',
+      statPoints: { hp: 0, atk: 10, def: 0, spa: 0, spd: 0, spe: 0 },
+      moves: [],
+    }
+    const plus2: CalcParameters = {
+      ...baseParams,
+      boosts: { ...baseParams.boosts, atk: 2 },
+    }
+    const target = (
+      species: ChampionsPokemon['species'],
+      ability: string,
+    ): ChampionsPokemon => ({
+      species,
+      nature: 'Serious',
+      ability,
+      item: 'Leftovers',
+      statPoints: { hp: 32, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+      moves: [],
+    })
+    const hit = (defender: ChampionsPokemon) =>
+      computeDamage(
+        { pokemon: dondozo, params: plus2 },
+        { pokemon: defender, params: baseParams },
+        'Earthquake',
+        { terrain: 'Grassy' },
+      )!
+
+    it('keeps the full setup for a type immunity', () => {
+      // Grassy Terrain halves Earthquake only into a grounded target, so the
+      // calc leaves it out for a Flying type.
+      const r = hit(target('Corviknight', 'Pressure'))
+      expect(r.range).toEqual([0, 0])
+      expect(r.koChance).toBe('')
+      expect(r.desc).toBe(
+        '+2 76+ Atk Dondozo Earthquake vs. 252 HP / 0 Def Corviknight: 0-0 (0 - 0%)',
+      )
+    })
+
+    it('keeps the full setup for an ability immunity', () => {
+      const r = hit(target('Rotom-Wash', 'Levitate'))
+      expect(r.range).toEqual([0, 0])
+      expect(r.desc).toMatch(
+        /^\+2 76\+ Atk Dondozo Earthquake vs\. 252 HP \/ 0 Def .*Rotom-Wash.*: 0-0 \(0 - 0%\)$/,
+      )
+    })
+  })
+
   it('returns null for an unknown species', () => {
     // species is intentionally invalid; the schema literal union won't
     // accept it, so cast through unknown to bypass the type narrowing.

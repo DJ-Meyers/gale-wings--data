@@ -44,6 +44,26 @@ export const computeCurHp = (
   return undefined
 }
 
+// Start of the damage section in desc(): ": 56-68 (".
+const DAMAGE_SECTION = /: \d+-\d+ \(/
+
+// The desc() for an immune hit, in the usual shape with zero damage:
+//   "+2 76+ Atk Dondozo Earthquake vs. 252 HP / 0 Def Corviknight: 0-0 (0 - 0%)"
+// @smogon/calc stops at the immunity check, before it records boosts,
+// investment, items, abilities, and field, so its own text has none of them.
+// We run the calc again with a typeless ('???') move, which every type takes
+// neutral damage from, and keep only the setup of that text. If the second
+// run is still immune (a type change such as Weather Ball or Liquid Voice
+// sets the type again), the desc stays empty, as before.
+const immuneDesc = (calcTypeless: () => ReturnType<typeof calculate>) => {
+  const typeless = calcTypeless()
+  if (typeless.range()[1] === 0) return ''
+  const desc = typeless.desc()
+  const damageStart = desc.search(DAMAGE_SECTION)
+  if (damageStart === -1) return ''
+  return `${desc.slice(0, damageStart)}: 0-0 (0 - 0%)`
+}
+
 export type DamageCalcResult = {
   desc: string
   range: [number, number]
@@ -168,13 +188,15 @@ export const computeDamage = (
         ? { ...spreadOverride, basePower }
         : spreadOverride
 
-    const move = new Move(gen, moveName, {
-      isCrit: attacker.params.isCrit || undefined,
-      overrides,
-      // `hits` from a `5 hits` token overrides the move's native multi-hit
-      // roll; absent leaves @smogon/calc to pick its own (random) count.
-      ...(conditions.hits !== undefined && { hits: conditions.hits }),
-    })
+    const makeMove = (extraOverrides?: { type: '???' }) =>
+      new Move(gen, moveName, {
+        isCrit: attacker.params.isCrit || undefined,
+        overrides: { ...overrides, ...extraOverrides },
+        // `hits` from a `5 hits` token overrides the move's native multi-hit
+        // roll; absent leaves @smogon/calc to pick its own (random) count.
+        ...(conditions.hits !== undefined && { hits: conditions.hits }),
+      })
+    const move = makeMove()
 
     const calcField = new Field({
       gameType: 'Doubles',
@@ -202,7 +224,15 @@ export const computeDamage = (
     // Immunities (no-damage hits) make @smogon/calc's desc() and kochance()
     // throw, so short-circuit before calling them.
     if (range[1] === 0) {
-      return { desc: '', range, koChance: '', defenderMaxHp, moveType }
+      return {
+        desc: immuneDesc(() =>
+          calculate(gen, atkPoke, defPoke, makeMove({ type: '???' }), calcField),
+        ),
+        range,
+        koChance: '',
+        defenderMaxHp,
+        moveType,
+      }
     }
 
     return {

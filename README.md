@@ -21,6 +21,18 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.2.1
+
+- **Full `desc` on an immune hit.** `computeDamage` returned `desc: ''`
+  when the defender was immune, because `@smogon/calc` throws in `desc()`
+  for zero damage. The calc also stops at the immunity check before it
+  records boosts, investment, items, abilities, and field. `computeDamage`
+  now runs the calc again with a typeless move and keeps the setup of that
+  text, in the usual shape with the real damage:
+  `+2 76+ Atk Dondozo Earthquake vs. 252 HP / 0 Def Corviknight: 0-0 (0 - 0%)`.
+  If the second run is still immune (a type change such as Weather Ball
+  sets the type again), `desc` stays empty, as before.
+
 ### 4.2.0
 
 - **`moveType` on `DamageCalcResult`.** `computeDamage` now returns the
