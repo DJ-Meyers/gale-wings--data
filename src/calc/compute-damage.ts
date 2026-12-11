@@ -64,6 +64,29 @@ const immuneDesc = (calcTypeless: () => ReturnType<typeof calculate>) => {
   return `${desc.slice(0, damageStart)}: 0-0 (0 - 0%)`
 }
 
+// Puts an overridden base power into desc, directly after the move name, in
+// the calc's own format: "Basculegion Last Respects (200 BP) vs. …".
+// @smogon/calc writes "(N BP)" itself only for the moves it computes (Heavy
+// Slam, Stored Power, …). It takes overrides.basePower as the move's normal
+// base power and leaves it out, so a Last Respects or Rage Fist desc did not
+// show the value that set its damage.
+const withMoveBP = (
+  desc: string,
+  moveName: string,
+  basePower: number | undefined,
+): string => {
+  if (basePower === undefined || !desc) return desc
+  const vs = desc.indexOf(' vs. ')
+  const head = vs === -1 ? desc : desc.slice(0, vs)
+  const nameAt = head.lastIndexOf(` ${moveName}`)
+  if (nameAt === -1) return desc
+  const insertAt = nameAt + 1 + moveName.length
+  const rest = desc.slice(insertAt)
+  // The calc already wrote a base power: keep its value.
+  if (/^ \(\d+ BP/.test(rest)) return desc
+  return `${desc.slice(0, insertAt)} (${basePower} BP)${rest}`
+}
+
 export type DamageCalcResult = {
   desc: string
   range: [number, number]
@@ -225,8 +248,18 @@ export const computeDamage = (
     // throw, so short-circuit before calling them.
     if (range[1] === 0) {
       return {
-        desc: immuneDesc(() =>
-          calculate(gen, atkPoke, defPoke, makeMove({ type: '???' }), calcField),
+        desc: withMoveBP(
+          immuneDesc(() =>
+            calculate(
+              gen,
+              atkPoke,
+              defPoke,
+              makeMove({ type: '???' }),
+              calcField,
+            ),
+          ),
+          move.name,
+          basePower,
         ),
         range,
         koChance: '',
@@ -236,7 +269,7 @@ export const computeDamage = (
     }
 
     return {
-      desc: result.desc(),
+      desc: withMoveBP(result.desc(), move.name, basePower),
       range,
       koChance: result.kochance()?.text ?? '',
       defenderMaxHp,

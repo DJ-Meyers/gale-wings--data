@@ -285,6 +285,70 @@ describe('computeDamage', () => {
     expect(three!.range[1]).toBeGreaterThan(none!.range[1] * 3)
   })
 
+  // @smogon/calc writes "(N BP)" only for the base powers it computes itself.
+  // computeDamage puts an overridden one in the same place.
+  describe('base power in desc', () => {
+    const lastRespects = (alliesFainted: number) =>
+      computeDamage(
+        { pokemon: floette, params: baseParams, conditions: { alliesFainted } },
+        { pokemon: incineroar, params: baseParams },
+        'Last Respects',
+        emptyField,
+      )!.desc
+
+    it('puts an overridden base power after the move name', () => {
+      expect(lastRespects(3)).toMatch(
+        /Floette-Eternal Last Respects \(200 BP\) vs\. /,
+      )
+      expect(lastRespects(0)).toMatch(/Last Respects \(50 BP\) vs\. /)
+    })
+
+    it('covers Rage Fist and a doubled move', () => {
+      const desc = (move: string, conditions: object) =>
+        computeDamage(
+          { pokemon: floette, params: baseParams, conditions },
+          { pokemon: incineroar, params: baseParams },
+          move,
+          emptyField,
+        )!.desc
+      expect(desc('Rage Fist', { timesHit: 2 })).toMatch(
+        /Rage Fist \(150 BP\) vs\. /,
+      )
+      expect(desc('Temper Flare', { doubled: true })).toMatch(
+        /Temper Flare \(150 BP\) vs\. /,
+      )
+      // Not doubled: no override, so no base power in desc.
+      expect(desc('Temper Flare', {})).not.toMatch(/BP\)/)
+    })
+
+    it('keeps the base power that the calc computes itself', () => {
+      const r = computeDamage(
+        { pokemon: incineroar, params: baseParams },
+        { pokemon: floette, params: baseParams },
+        'Heavy Slam',
+        emptyField,
+      )!
+      expect(r.desc.match(/\(\d+ BP\)/g)).toHaveLength(1)
+    })
+
+    it('adds the base power on an immune hit too', () => {
+      // Last Respects is a Ghost move, so a Normal type is immune.
+      const snorlax: ChampionsPokemon = {
+        ...incineroar,
+        species: 'Snorlax',
+        ability: 'Thick Fat',
+      }
+      const r = computeDamage(
+        { pokemon: floette, params: baseParams, conditions: { alliesFainted: 1 } },
+        { pokemon: snorlax, params: baseParams },
+        'Last Respects',
+        emptyField,
+      )!
+      expect(r.range).toEqual([0, 0])
+      expect(r.desc).toMatch(/Last Respects \(100 BP\) vs\. .*: 0-0 \(0 - 0%\)$/)
+    })
+  })
+
   it('doubles Temper Flare damage when the previous move failed', () => {
     const normal = computeDamage(
       { pokemon: floette, params: baseParams },
