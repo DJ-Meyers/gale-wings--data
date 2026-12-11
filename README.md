@@ -21,6 +21,16 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.2.2
+
+- **Overridden base power in `desc`.** `computeDamage` gives the calc the
+  base power of condition moves as an override: Last Respects, Rage Fist,
+  the doubling moves (Temper Flare and others), and an explicit `150BP`
+  token. `@smogon/calc` writes `(N BP)` only for base powers it computes
+  itself (Heavy Slam, Stored Power), so these descs had no base power.
+  `desc` now has it directly after the move name, in the calc's format:
+  `Basculegion Last Respects (200 BP) vs. …`. Immune results get it too.
+
 ### 4.2.1
 
 - **Full `desc` on an immune hit.** `computeDamage` returned `desc: ''`
