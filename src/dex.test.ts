@@ -161,26 +161,34 @@ describe('M-C Mega species patch', () => {
 })
 
 describe('getSpecies defaults', () => {
-  it('should attach defaultNature/defaultMove/defaultAbility from the regulation', () => {
+  it('should attach the full default set from the regulation (Talonflame)', () => {
     const tflame = getSpecies('Talonflame')
     expect(tflame.defaultNature).toBe('Jolly')
     expect(tflame.defaultMove).toBe('Brave Bird')
     expect(tflame.defaultAbility).toBe('Gale Wings')
+    expect(tflame.defaultItem).toBe('Sharp Beak')
+    expect(tflame.defaultStatPoints).toEqual({
+      hp: 2,
+      atk: 32,
+      def: 0,
+      spa: 0,
+      spd: 0,
+      spe: 32,
+    })
   })
 
-  it('should fall back to the only ability when the forme has one (Megas)', () => {
-    // CSV leaves ability blank for Megas — the forme has a single forced
-    // ability via species.abilities, which the dex layer surfaces.
+  it('should attach the forced ability for a Mega (Aerodactyl-Mega)', () => {
     const aero = getSpecies('Aerodactyl-Mega')
     expect(aero.defaultAbility).toBe('Tough Claws')
+    expect(aero.defaultItem).toBe('Aerodactylite')
   })
 
-  it('should leave defaults undefined for species without a curated entry', () => {
-    const abomasnow = getSpecies('Abomasnow')
-    expect(abomasnow.defaultNature).toBeUndefined()
-    expect(abomasnow.defaultMove).toBeUndefined()
-    // Multi-ability species with no CSV entry → no fallback.
-    expect(abomasnow.defaultAbility).toBeUndefined()
+  it('should leave defaults undefined for a species without an entry (Ditto)', () => {
+    const ditto = getSpecies('Ditto')
+    expect(ditto.defaultNature).toBeUndefined()
+    expect(ditto.defaultMove).toBeUndefined()
+    expect(ditto.defaultItem).toBeUndefined()
+    expect(ditto.defaultStatPoints).toBeUndefined()
   })
 
   it('should prefill an M-C species from the M-C defaults table (Rillaboom)', () => {

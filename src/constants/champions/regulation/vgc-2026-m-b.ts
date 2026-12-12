@@ -16,7 +16,7 @@ import {
   type Vgc2026_MAItem,
   type Vgc2026_MASpecies,
 } from './vgc-2026-m-a'
-import { vgc2026_MBDefaults } from './vgc-2026-m-b-defaults'
+import { speciesDefaultsFor } from './species-defaults'
 
 // Net additions over M-A. Exported (rather than module-local) so tests can
 // assert the source-of-truth list itself is sorted; the derived
@@ -117,5 +117,5 @@ export const vgc2026_MB = {
   legalSpecies,
   legalItems,
   legalMechanics: ['mega-evolution'] as const,
-  speciesDefaults: vgc2026_MBDefaults,
+  speciesDefaults: speciesDefaultsFor(legalSpecies),
 } as const satisfies Regulation

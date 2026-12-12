@@ -14,6 +14,12 @@ import { m_b_additions } from './vgc-2026-m-b'
 import { m_c_additions } from './vgc-2026-m-c'
 import { m_d_additions } from './vgc-2026-m-d'
 
+// Valid item and stat points, so a rejection test fails only on its own field.
+const VALID_REST = {
+  item: 'Leftovers',
+  statPoints: { hp: 32, atk: 0, def: 2, spa: 32, spd: 0, spe: 0 },
+}
+
 describe('vgc2026_MA regulation', () => {
   it('should satisfy the regulation schema', () => {
     expect(() => regulationSchema.parse(vgc2026_MA)).not.toThrow()
@@ -56,30 +62,35 @@ describe('vgc2026_MA regulation', () => {
 })
 
 describe('vgc2026_MA speciesDefaults', () => {
-  it('should curate a known signature spread (Talonflame)', () => {
+  it('should take a full set from the shared table (Talonflame)', () => {
     expect(vgc2026_MA.speciesDefaults.Talonflame).toEqual({
       nature: 'Jolly',
-      move: 'Brave Bird',
+      item: 'Sharp Beak',
       ability: 'Gale Wings',
+      move: 'Brave Bird',
+      statPoints: { hp: 2, atk: 32, def: 0, spa: 0, spd: 0, spe: 32 },
     })
   })
 
-  it('should omit ability for forced-ability Megas (Aerodactyl-Mega)', () => {
-    // View through the widened Regulation type — the literal shape narrows
-    // each entry to exactly the fields present, so reading `.ability` on a
-    // Mega entry needs the partial-record view.
-    const defaults: Regulation['speciesDefaults'] = vgc2026_MA.speciesDefaults
-    const seed = defaults['Aerodactyl-Mega']
-    expect(seed).toBeDefined()
-    expect(seed?.ability).toBeUndefined()
+  it('should give a Mega its own stone and forced ability (Aerodactyl-Mega)', () => {
+    const seed = vgc2026_MA.speciesDefaults['Aerodactyl-Mega']
+    expect(seed?.item).toBe('Aerodactylite')
+    expect(seed?.ability).toBe('Tough Claws')
   })
 
-  it('should leave non-curated legal species undefined (partial record)', () => {
-    // Abomasnow is legal in M-A but has no default loadout — confirms the
-    // partial record passes regulationSchema without an Abomasnow entry.
+  it('should leave a legal species with no entry undefined (Ditto)', () => {
+    // Ditto is legal but has no default (it cannot attack until it
+    // transforms) — confirms the partial record passes regulationSchema.
     const defaults: Regulation['speciesDefaults'] = vgc2026_MA.speciesDefaults
-    expect(defaults.Abomasnow).toBeUndefined()
+    expect(vgc2026_MA.legalSpecies).toContain('Ditto')
+    expect(defaults.Ditto).toBeUndefined()
     expect(() => regulationSchema.parse(vgc2026_MA)).not.toThrow()
+  })
+
+  it('should not carry defaults for species added in later regulations (Heatran)', () => {
+    const defaults: Regulation['speciesDefaults'] = vgc2026_MA.speciesDefaults
+    expect(vgc2026_MA.legalSpecies).not.toContain('Heatran')
+    expect(defaults.Heatran).toBeUndefined()
   })
 
   it('should only reference legal species', () => {
@@ -91,7 +102,30 @@ describe('vgc2026_MA speciesDefaults', () => {
   it('should reject a defaults entry with an unknown nature', () => {
     const bad = {
       ...vgc2026_MA,
-      speciesDefaults: { Talonflame: { nature: 'Hyper', move: 'Brave Bird' } },
+      speciesDefaults: { Talonflame: { nature: 'Hyper', move: 'Brave Bird', ...VALID_REST } },
+    }
+    expect(() => regulationSchema.parse(bad)).toThrow()
+  })
+
+  it('should reject a defaults entry with no item or stat points', () => {
+    const bad = {
+      ...vgc2026_MA,
+      speciesDefaults: { Talonflame: { nature: 'Jolly', move: 'Brave Bird' } },
+    }
+    expect(() => regulationSchema.parse(bad)).toThrow()
+  })
+
+  it('should reject a defaults entry with stat points over 66', () => {
+    const bad = {
+      ...vgc2026_MA,
+      speciesDefaults: {
+        Talonflame: {
+          nature: 'Jolly',
+          move: 'Brave Bird',
+          item: 'Leftovers',
+          statPoints: { hp: 32, atk: 32, def: 32, spa: 0, spd: 0, spe: 0 },
+        },
+      },
     }
     expect(() => regulationSchema.parse(bad)).toThrow()
   })
@@ -100,7 +134,7 @@ describe('vgc2026_MA speciesDefaults', () => {
     const bad = {
       ...vgc2026_MA,
       speciesDefaults: {
-        Talonflame: { nature: 'Jolly', move: 'Nuclear Strike' },
+        Talonflame: { nature: 'Jolly', move: 'Nuclear Strike', ...VALID_REST },
       },
     }
     expect(() => regulationSchema.parse(bad)).toThrow()
@@ -190,19 +224,18 @@ describe('vgc2026_MB regulation', () => {
 })
 
 describe('vgc2026_MB speciesDefaults', () => {
-  it('should curate a known signature spread (Annihilape)', () => {
-    expect(vgc2026_MB.speciesDefaults.Annihilape).toEqual({
+  it('should take an M-B species from the shared table (Annihilape)', () => {
+    expect(vgc2026_MB.speciesDefaults.Annihilape).toMatchObject({
       nature: 'Adamant',
-      move: 'Rage Fist',
+      item: 'Sitrus Berry',
       ability: 'Defiant',
+      move: 'Rage Fist',
     })
   })
 
-  it('should curate a Champions-custom Mega default (Raichu-Mega-X)', () => {
-    // Megas omit `ability` — the dex layer falls back to the forme's single
-    // forced ability.
-    expect(vgc2026_MB.speciesDefaults['Raichu-Mega-X']).toEqual({
-      nature: 'Jolly',
+  it('should give a Champions-custom Mega its own stone (Raichu-Mega-X)', () => {
+    expect(vgc2026_MB.speciesDefaults['Raichu-Mega-X']).toMatchObject({
+      item: 'Raichunite X',
       move: 'Volt Tackle',
     })
   })
@@ -216,7 +249,7 @@ describe('vgc2026_MB speciesDefaults', () => {
   it('should reject a defaults entry with an unknown nature', () => {
     const bad = {
       ...vgc2026_MB,
-      speciesDefaults: { Annihilape: { nature: 'Hyper', move: 'Rage Fist' } },
+      speciesDefaults: { Annihilape: { nature: 'Hyper', move: 'Rage Fist', ...VALID_REST } },
     }
     expect(() => regulationSchema.parse(bad)).toThrow()
   })
@@ -312,19 +345,20 @@ describe('vgc2026_MC regulation', () => {
 })
 
 describe('vgc2026_MC speciesDefaults', () => {
-  it('should curate a known signature spread (Rillaboom)', () => {
-    expect(vgc2026_MC.speciesDefaults.Rillaboom).toEqual({
+  it('should take an M-C species from the shared table (Rillaboom)', () => {
+    expect(vgc2026_MC.speciesDefaults.Rillaboom).toMatchObject({
       nature: 'Adamant',
-      move: 'Grassy Glide',
+      item: 'Assault Vest',
       ability: 'Grassy Surge',
+      move: 'Grassy Glide',
     })
   })
 
-  it('should curate a Z-Mega default without an ability (Baxcalibur-Mega)', () => {
-    // Megas omit `ability` — the dex layer falls back to the forme's single
-    // forced ability (Thermal Exchange, via the showdown-patch Species overlay).
-    expect(vgc2026_MC.speciesDefaults['Baxcalibur-Mega']).toEqual({
-      nature: 'Adamant',
+  it('should give a Z-Mega its stone and patched forced ability (Baxcalibur-Mega)', () => {
+    // Thermal Exchange comes from the showdown-patch Species overlay.
+    expect(vgc2026_MC.speciesDefaults['Baxcalibur-Mega']).toMatchObject({
+      item: 'Baxcalibrite',
+      ability: 'Thermal Exchange',
       move: 'Glaive Rush',
     })
   })
@@ -345,7 +379,7 @@ describe('vgc2026_MC speciesDefaults', () => {
     const bad = {
       ...vgc2026_MC,
       speciesDefaults: {
-        Rillaboom: { nature: 'Hyper', move: 'Grassy Glide' },
+        Rillaboom: { nature: 'Hyper', move: 'Grassy Glide', ...VALID_REST },
       },
     }
     expect(() => regulationSchema.parse(bad)).toThrow()
@@ -453,17 +487,20 @@ describe('vgc2026_MD regulation', () => {
 })
 
 describe('vgc2026_MD speciesDefaults', () => {
-  it('should curate a known signature spread (Dondozo)', () => {
-    expect(vgc2026_MD.speciesDefaults.Dondozo).toEqual({
-      nature: 'Adamant',
-      move: 'Wave Crash',
-      ability: 'Unaware',
+  it('should take a full set from the shared table (Heatran)', () => {
+    expect(vgc2026_MD.speciesDefaults.Heatran).toEqual({
+      nature: 'Modest',
+      item: 'Shuca Berry',
+      ability: 'Flash Fire',
+      move: 'Heat Wave',
+      statPoints: { hp: 32, atk: 0, def: 0, spa: 32, spd: 0, spe: 2 },
     })
   })
 
-  it('should curate a Mega default without an ability (Heatran-Mega)', () => {
-    expect(vgc2026_MD.speciesDefaults['Heatran-Mega']).toEqual({
-      nature: 'Modest',
+  it('should give a Mega its own stone and forced ability (Heatran-Mega)', () => {
+    expect(vgc2026_MD.speciesDefaults['Heatran-Mega']).toMatchObject({
+      item: 'Heatranite',
+      ability: 'Water Compaction',
       move: 'Heat Wave',
     })
   })
@@ -490,7 +527,7 @@ describe('vgc2026_MD speciesDefaults', () => {
   it('should reject a defaults entry with an unknown nature', () => {
     const bad = {
       ...vgc2026_MD,
-      speciesDefaults: { Heatran: { nature: 'Hyper', move: 'Heat Wave' } },
+      speciesDefaults: { Heatran: { nature: 'Hyper', move: 'Heat Wave', ...VALID_REST } },
     }
     expect(() => regulationSchema.parse(bad)).toThrow()
   })

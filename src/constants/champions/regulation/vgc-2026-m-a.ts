@@ -11,13 +11,11 @@
 // regenerate this file.
 
 import type { Regulation } from '~/types/champions/regulation'
-import { vgc2026_MADefaults } from './vgc-2026-m-a-defaults'
+import { speciesDefaultsFor } from './species-defaults'
 
 // `legalSpecies` / `legalItems` are extracted from the regulation object so
 // `Vgc2026_MASpecies` / `Vgc2026_MAItem` can be derived without flowing
-// through `vgc2026_MA`. The sibling defaults table keys off `Vgc2026_MASpecies`
-// for compile-time validation; deriving the type from `vgc2026_MA.legalSpecies`
-// would cycle (vgc2026_MA → vgc2026_MADefaults → Vgc2026_MASpecies → vgc2026_MA).
+// through `vgc2026_MA`.
 const legalSpecies = [
     'Abomasnow',
     'Abomasnow-Mega',
@@ -431,5 +429,5 @@ export const vgc2026_MA = {
   legalSpecies,
   legalItems,
   legalMechanics: ['mega-evolution'] as const,
-  speciesDefaults: vgc2026_MADefaults,
+  speciesDefaults: speciesDefaultsFor(legalSpecies),
 } as const satisfies Regulation

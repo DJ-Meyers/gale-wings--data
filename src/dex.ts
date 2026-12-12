@@ -72,12 +72,13 @@ applyLearnsetPatch(learnsets, learnsetPatch)
 // from `currentRegulation.speciesDefaults`. Fields are undefined when the
 // species has no curated default in the current regulation. `defaultAbility`
 // additionally falls back to the species's only ability when the forme is
-// single-ability (most Megas) — matching the CSV convention of leaving the
-// ability cell blank for forced-ability formes.
+// single-ability (most Megas), for a seed that leaves the ability out.
 export type SpeciesWithDefaults = Species & {
   defaultNature?: SpeciesDefault['nature']
   defaultMove?: SpeciesDefault['move']
   defaultAbility?: string
+  defaultItem?: SpeciesDefault['item']
+  defaultStatPoints?: SpeciesDefault['statPoints']
 }
 
 const attachDefaults = (species: Species): SpeciesWithDefaults => {
@@ -93,6 +94,8 @@ const attachDefaults = (species: Species): SpeciesWithDefaults => {
   const seed = defaults[species.name as AllSpeciesName]
   augmented.defaultNature = seed?.nature
   augmented.defaultMove = seed?.move
+  augmented.defaultItem = seed?.item
+  augmented.defaultStatPoints = seed?.statPoints
   const abilities = Object.values(species.abilities)
   augmented.defaultAbility =
     seed?.ability ?? (abilities.length === 1 ? abilities[0] : undefined)
