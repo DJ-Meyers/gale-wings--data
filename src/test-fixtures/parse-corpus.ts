@@ -70,23 +70,23 @@ export interface ParseFixture {
  */
 export const PARSE_CORPUS: readonly ParseFixture[] = [
   // --- minimal ---
-  // Garchomp default: { Adamant, Earthquake, Rough Skin }
+  // Garchomp default: { Jolly, Dragon Claw, Rough Skin }
   // Hatterene default: { Quiet, Dazzling Gleam, Magic Bounce }
   // Each fixture picks NON-default move + nature so the assertions can't
   // be satisfied by the curated-defaults path alone.
   {
     id: 'minimal-species-vs-species',
-    input: 'Jolly Garchomp Outrage vs Bold Hatterene Mystical Fire',
+    input: 'Adamant Garchomp Outrage vs Bold Hatterene Mystical Fire',
     exercises: [
       'species',
       'vs split',
-      'non-default move (Outrage vs Earthquake; Mystical Fire vs Dazzling Gleam)',
-      'non-default nature (Jolly vs Adamant; Bold vs Quiet)',
+      'non-default move (Outrage vs Dragon Claw; Mystical Fire vs Dazzling Gleam)',
+      'non-default nature (Adamant vs Jolly; Bold vs Quiet)',
     ],
     expected: {
       attacker: {
         pokemon: {
-          nature: 'Jolly',
+          nature: 'Adamant',
           species: 'Garchomp',
           move: 'Outrage',
           ability: 'Rough Skin',
@@ -110,14 +110,14 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
     input: 'Garchomp Outrage',
     exercises: [
       'attacker-only (no vs)',
-      'non-default move (Outrage vs Earthquake)',
+      'non-default move (Outrage vs Dragon Claw)',
     ],
     expected: {
       attacker: {
         pokemon: {
           species: 'Garchomp',
           move: 'Outrage',
-          nature: 'Adamant',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -131,28 +131,28 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
   },
   {
     id: 'minimal-nature-and-stats',
-    input: '32+ SpA Gardevoir Dazzling Gleam vs 4 HP Jolly Garchomp Outrage',
+    input: '32+ SpA Hatterene Psychic vs 4 HP Adamant Garchomp Outrage',
     exercises: [
       'statPoints (attacker invested, defender HP)',
-      'nature inference (Modest from 32+ SpA on attacker)',
-      'non-default nature (Jolly vs Adamant on defender)',
-      'non-default move (Outrage vs Earthquake on defender)',
+      'nature inference (Modest from 32+ SpA on attacker; default is Quiet)',
+      'non-default nature (Adamant vs Jolly on defender)',
+      'non-default move (Psychic vs Dazzling Gleam; Outrage vs Dragon Claw)',
     ],
     expected: {
       attacker: {
         pokemon: {
           statPoints: { spa: 32 },
-          species: 'Gardevoir',
-          move: 'Dazzling Gleam',
+          species: 'Hatterene',
+          move: 'Psychic',
           nature: 'Modest',
-          ability: 'Synchronize',
+          ability: 'Magic Bounce',
         },
         errors: [],
       },
       defender: {
         pokemon: {
           statPoints: { hp: 4 },
-          nature: 'Jolly',
+          nature: 'Adamant',
           species: 'Garchomp',
           move: 'Outrage',
           ability: 'Rough Skin',
@@ -175,8 +175,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
         pokemon: {
           status: 'brn',
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -202,8 +202,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
         pokemon: {
           isCrit: true,
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -229,8 +229,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
         pokemon: {
           basePowerOverride: 120,
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -255,8 +255,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       attacker: {
         pokemon: {
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -290,8 +290,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       attacker: {
         pokemon: {
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -330,8 +330,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           maxHp: 177,
           hpPercent: 0.5649717514124294,
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -360,8 +360,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           maxHp: 177,
           hpPercent: 56.49717514124294,
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -391,8 +391,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           maxHp: 202,
           hpPercent: 0.49504950495049505,
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -425,7 +425,7 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           hits: 10,
           boosts: { atk: -1 },
           nature: 'Serious',
-          ability: 'Friend Guard',
+          ability: 'Technician',
         },
         errors: [],
       },
@@ -466,7 +466,7 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       defender: {
         pokemon: {
           species: 'Venusaur-Mega',
-          move: 'Sludge Bomb',
+          move: 'Giga Drain',
           nature: 'Modest',
           ability: 'Thick Fat',
           item: 'Venusaurite',
@@ -563,8 +563,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       defender: {
         pokemon: {
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -646,8 +646,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       attacker: {
         pokemon: {
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [
@@ -694,8 +694,8 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
       defender: {
         pokemon: {
           species: 'Garchomp',
-          move: 'Earthquake',
-          nature: 'Adamant',
+          move: 'Dragon Claw',
+          nature: 'Jolly',
           ability: 'Rough Skin',
         },
         errors: [],
@@ -729,7 +729,7 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           species: 'Garchomp',
           item: 'Yache Berry',
           ability: 'Sand Veil',
-          move: 'Earthquake',
+          move: 'Dragon Claw',
         },
         errors: [],
       },
@@ -761,7 +761,7 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
           statPoints: { hp: 32, def: 21 },
           nature: 'Impish',
           species: 'Garchomp',
-          move: 'Earthquake',
+          move: 'Dragon Claw',
           ability: 'Rough Skin',
         },
         errors: [],
