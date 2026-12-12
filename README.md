@@ -21,6 +21,16 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.3.1
+
+- **`PARSE_CORPUS` matches the 4.3.0 defaults.** The api parser fills in
+  species defaults, so 17 fixtures expected the old values. Example: a
+  defaulted Garchomp is now Jolly with Dragon Claw, not Adamant with
+  Earthquake. Two fixtures that tested a nature other than the default
+  now use one that is still not the default: Garchomp is Adamant, and the
+  `32+ SpA` inference uses Hatterene (default Quiet) in place of Gardevoir
+  (default Modest).
+
 ### 4.3.0
 
 - **New species defaults: one table for all regulations.** The four
