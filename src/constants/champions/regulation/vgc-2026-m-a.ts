@@ -4,6 +4,11 @@
 // When the next regulation drops and the mod is slow to update, hand-edit
 // this file (or copy it to a sibling — e.g. vgc-2026-m-b.ts — and re-point
 // currentRegulation in ./index.ts).
+//
+// Cramorant (all forms), Meloetta and Minior are not in Champions. The mod
+// still lists the battle-only forms Cramorant-Gorging, Cramorant-Gulping,
+// Meloetta-Pirouette and Minior-Meteor, so remove them by hand after you
+// regenerate this file.
 
 import type { Regulation } from '~/types/champions/regulation'
 import { vgc2026_MADefaults } from './vgc-2026-m-a-defaults'
@@ -77,8 +82,6 @@ const legalSpecies = [
     'Corviknight',
     'Crabominable',
     'Crabominable-Mega',
-    'Cramorant-Gorging',
-    'Cramorant-Gulping',
     'Decidueye',
     'Decidueye-Hisui',
     'Dedenne',
@@ -180,7 +183,6 @@ const legalSpecies = [
     'Medicham-Mega',
     'Meganium',
     'Meganium-Mega',
-    'Meloetta-Pirouette',
     'Meowscarada',
     'Meowstic',
     'Meowstic-F',
@@ -189,7 +191,6 @@ const legalSpecies = [
     'Milotic',
     'Mimikyu',
     'Mimikyu-Busted',
-    'Minior-Meteor',
     'Morpeko',
     'Morpeko-Hangry',
     'Mr. Rime',

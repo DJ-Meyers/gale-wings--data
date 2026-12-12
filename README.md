@@ -21,6 +21,14 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.2.3
+
+- **Remove four forms that are not in Champions.** Cramorant, Meloetta and
+  Minior are not in the game. `legalSpecies` (M-A, and thus M-B to M-D)
+  no longer has `Cramorant-Gorging`, `Cramorant-Gulping`,
+  `Meloetta-Pirouette` or `Minior-Meteor`. The base forms were already
+  absent. A saved Pokémon with one of these species now fails validation.
+
 ### 4.2.2
 
 - **Overridden base power in `desc`.** `computeDamage` gives the calc the
