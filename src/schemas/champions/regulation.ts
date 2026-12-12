@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { allItemNames } from '~/constants/all-items'
 import { allMoveNames } from '~/constants/all-moves'
 import { allSpeciesNames } from '~/constants/all-species'
-import { natureSchema } from '~/schemas/stats'
+import { natureSchema, statPointsSchema } from '~/schemas/stats'
 import { uniqueArraySchema } from '~/schemas/utils'
 
 // Generational gimmick mechanics. A regulation declares which (if any) are
@@ -21,14 +21,17 @@ export const mechanicSchema = z.enum([
 export const speciesNameSchema = z.literal([...allSpeciesNames])
 export const itemNameSchema = z.literal([...allItemNames])
 
-// Per-species form-prefill seed. `move` is narrowed against the global
-// `allMoveNames` snapshot (cycle-free); regulation-level legality of the
-// move/ability is enforced at the per-species schema layer
-// (championsPokemonSchema), which knows the active species's learnset.
+// Per-species form-prefill seed: the most common set for the species.
+// `move` is narrowed against the global `allMoveNames` snapshot
+// (cycle-free); regulation-level legality of the move/ability/item is
+// enforced at the per-species schema layer (championsPokemonSchema), which
+// knows the active species's learnset.
 export const speciesDefaultSchema = z.object({
   nature: natureSchema,
   move: z.literal([...allMoveNames]),
   ability: z.string().optional(),
+  item: itemNameSchema,
+  statPoints: statPointsSchema,
 })
 
 export const regulationSchema = z.object({

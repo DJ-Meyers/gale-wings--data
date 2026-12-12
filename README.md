@@ -21,6 +21,32 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.3.0
+
+- **New species defaults: one table for all regulations.** The four
+  per-regulation defaults files are replaced by one generated table,
+  `src/constants/champions/species-defaults.ts`. Each regulation's
+  `speciesDefaults` keeps only the entries for its own legal species
+  (`speciesDefaultsFor(legalSpecies)`).
+- **Full sets.** Each entry is the most common set for the form, from
+  Pikalytics usage data checked by hand: `nature`, `item`, `ability`,
+  `move` and `statPoints`. `speciesDefaultSchema` has two new required
+  fields, `item` and `statPoints`: a seed without them fails validation.
+  `getSpecies()` adds `defaultItem` and `defaultStatPoints` beside the
+  existing default fields.
+- **Coverage.** 373 of the 379 legal forms have a default. The exceptions are
+  Ditto, and five forms that have the same stats and abilities as another form
+  (Mimikyu-Busted, Polteageist-Antique, Sinistcha-Masterpiece,
+  Vivillon-Fancy, Vivillon-Pokeball).
+- **Values change.** Many natures, moves and abilities are different from
+  the old hand-picked defaults, and Megas now list their ability. A consumer
+  test that expects an old default value can fail after the bump.
+- **Generated file.** Do not edit the table by hand. A script outside this
+  repo makes it from the defaults sheet. The script validates each row (legal
+  species, nature, item, ability, move, stat points) and writes nothing if a
+  row fails. `species-defaults.test.ts` runs the same checks on the
+  committed table.
+
 ### 4.2.3
 
 - **Remove four forms that are not in Champions.** Cramorant, Meloetta and
