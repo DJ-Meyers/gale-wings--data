@@ -21,6 +21,23 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.4.0
+
+- **`/calc` and `/sprites` no longer import the dex.** The dex module loads
+  all of `@pkmn/dex` and `@pkmn/mods` (about 2.2 MB) and awaits the learnsets
+  chunk (3.2 MB) at import time. Both entries run in the client's main bundle,
+  so the client had to download and parse all of it before it could start.
+- **New generated table for the calc.** `src/calc/overrides.generated.ts`
+  holds the legal species and mega stones that `@smogon/calc` does not have.
+  Today that is one species (Aegislash) and no stones. Run
+  `pnpm build:calc-overrides` after you add a regulation or bump
+  `@smogon/calc` or `@pkmn/*`. `overrides.test.ts` fails when the table is
+  out of date.
+- **`getSpriteUrl()` resolves names without the dex.** A string goes through
+  the manifest keys and `SPECIES_ALIASES`, and the lookup ignores case and
+  punctuation. The built-in `@pkmn/dex` aliases (for example `aegi` or
+  Japanese names) no longer resolve. A `Species` object works as before.
+
 ### 4.3.1
 
 - **`PARSE_CORPUS` matches the 4.3.0 defaults.** The api parser fills in
