@@ -20,6 +20,11 @@ describe('getSpriteUrl', () => {
     expect(getSpriteUrl('KG')).toBe(getSpriteUrl('Kingambit'))
   })
 
+  it('ignores case and punctuation in a species name', () => {
+    expect(getSpriteUrl('kingambit')).toBe(getSpriteUrl('Kingambit'))
+    expect(getSpriteUrl('charizard mega y')).toBe(getSpriteUrl('Charizard-Mega-Y'))
+  })
+
   it('returns shiny URL when shiny: true', () => {
     const url = getSpriteUrl('Charizard-Mega-Y', { shiny: true })
     expect(url).toMatch(/-s\.png$/)
