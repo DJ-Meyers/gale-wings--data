@@ -280,4 +280,18 @@ describe('field-condition aliases', () => {
     expect(FIELD_CONDITION_ALIASES.get(toID('MistyT'))).toBe('Misty Terrain')
     expect(FIELD_CONDITION_ALIASES.get(toID('MTerr'))).toBe('Misty Terrain')
   })
+
+  it('resolves the Trn shorthand the same as Terr', () => {
+    for (const [trn, terr] of [
+      ['PTrn', 'PTerr'],
+      ['ETrn', 'ETerr'],
+      ['GTrn', 'GTerr'],
+      ['MTrn', 'MTerr'],
+    ]) {
+      expect(FIELD_CONDITION_ALIASES.get(toID(trn))).toBeDefined()
+      expect(FIELD_CONDITION_ALIASES.get(toID(trn))).toBe(
+        FIELD_CONDITION_ALIASES.get(toID(terr)),
+      )
+    }
+  })
 })

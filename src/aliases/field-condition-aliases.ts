@@ -19,8 +19,8 @@ export const fieldConditionAliases = {
   'Friend Guard': ['FG'],
   'Fairy Aura': ['FAura', 'F-Aura'],
   'Dark Aura': ['DAura', 'D-Aura'],
-  'Psychic Terrain': ['PTerrain', 'PsychicT', 'PTerr'],
-  'Electric Terrain': ['ETerrain', 'ElectricT', 'ETerr'],
-  'Grassy Terrain': ['GTerrain', 'GrassyT', 'GTerr'],
-  'Misty Terrain': ['MTerrain', 'MistyT', 'MTerr'],
+  'Psychic Terrain': ['PTerrain', 'PsychicT', 'PTerr', 'PTrn'],
+  'Electric Terrain': ['ETerrain', 'ElectricT', 'ETerr', 'ETrn'],
+  'Grassy Terrain': ['GTerrain', 'GrassyT', 'GTerr', 'GTrn'],
+  'Misty Terrain': ['MTerrain', 'MistyT', 'MTerr', 'MTrn'],
 } as const satisfies Partial<Record<FieldConditionAliasName, readonly string[]>>

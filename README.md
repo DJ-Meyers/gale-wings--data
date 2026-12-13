@@ -21,6 +21,11 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.4.1
+
+- **`Trn` terrain aliases.** `PTrn`, `ETrn`, `GTrn` and `MTrn` resolve to the
+  same terrain as `PTerr`, `ETerr`, `GTerr` and `MTerr`.
+
 ### 4.4.0
 
 - **`/calc` and `/sprites` no longer import the dex.** The dex module loads
