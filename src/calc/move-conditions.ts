@@ -73,6 +73,13 @@ const DOUBLING_MOVES: Record<string, { trigger: string; doubledBp: number }> = {
   'Lash Out': { trigger: 'A stat was lowered this turn', doubledBp: 150 },
 }
 
+// The moves that the `doubled` condition applies to. The parser reads a `2x`
+// / `x2` token or the `double` / `doubled` keyword on one of these moves as
+// `doubled: true`. On these moves, `2x` is not a hit count.
+export const DOUBLING_MOVE_NAMES: ReadonlySet<string> = new Set(
+  Object.keys(DOUBLING_MOVES),
+)
+
 // The scaling controls — these moves don't simply double, so they keep a
 // dedicated count slider rather than collapsing into the ×2 toggle.
 const COUNT_CONTROLS: Record<'alliesFainted' | 'timesHit', ConditionControl> = {

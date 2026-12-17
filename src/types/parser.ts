@@ -33,6 +33,14 @@ export interface ParsedPokemon {
    *  the move's own multihit range (e.g. Icicle Spear 2–5), enforced parser-side.
    *  Maps to @smogon/calc `Move({ hits })`. */
   hits?: number
+  /** Doubled-power marker for a move that doubles on a battle condition the
+   *  calc cannot see (Avalanche, Temper Flare, …; see DOUBLING_MOVE_NAMES),
+   *  e.g. from a `2x` / `x2` token or the `double` / `doubled` keyword. Maps to
+   *  MoveConditions `doubled`. */
+  doubled?: boolean
+  /** Times-hit count for Rage Fist, e.g. from a `Rage Fist 3` / `RageFist3`
+   *  token. Integer, 0..6. Maps to MoveConditions `timesHit`. */
+  timesHit?: number
   /** Single-target marker, e.g. from a `single target` / `single-target` token.
    *  Asks the calc to skip the 0.75× spread modifier on spread moves
    *  (Heat Wave, Earthquake, Dazzling Gleam, …) — answering "what if this hit

@@ -12,6 +12,7 @@ export { multiHitRange, defaultHits } from './multi-hit.js'
 export {
   conditionalBasePower,
   relevantConditions,
+  DOUBLING_MOVE_NAMES,
   type ConditionId,
   type ConditionControl,
   type MoveConditions,
