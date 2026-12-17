@@ -24,6 +24,8 @@ export {
   looseChampionsPokemonSchema,
   statusSchema,
   teraTypeSchema,
+  TIMES_HIT_MAX,
+  TIMES_HIT_MIN,
 } from './pokemon'
 export {
   boostsSchema,
