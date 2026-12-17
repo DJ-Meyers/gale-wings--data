@@ -17,6 +17,7 @@ export {
   type MoveConditions,
 } from './move-conditions.js'
 export {
+  CALC_COMPUTED_BP_MOVES,
   computeDamage,
   computeCurHp,
   shouldActivateAbility,

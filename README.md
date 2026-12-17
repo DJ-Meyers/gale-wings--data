@@ -21,6 +21,15 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.4.2
+
+- **Base-power overrides work on computed-power moves.** `@smogon/calc`
+  calculates the base power of some moves from battle state (Eruption from
+  HP, Low Kick from weight, Stored Power from boosts, and more). It ignored
+  `overrides.basePower` for them, so `75BP Eruption` stayed at 150 BP.
+  `computeDamage` now applies `basePowerOverride` to these moves too. The
+  list is exported as `CALC_COMPUTED_BP_MOVES`.
+
 ### 4.4.1
 
 - **`Trn` terrain aliases.** `PTrn`, `ETrn`, `GTrn` and `MTrn` resolve to the
