@@ -76,6 +76,8 @@ export const parsedPokemonToCalcSide = (
     alliesFainted: parsed.alliesFainted,
     basePowerOverride: parsed.basePowerOverride,
     hits: parsed.hits,
+    doubled: parsed.doubled,
+    timesHit: parsed.timesHit,
     hpPercent: parsed.hpPercent,
     currentHp: parsed.currentHp,
     maxHp: parsed.maxHp,

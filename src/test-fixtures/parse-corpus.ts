@@ -480,6 +480,60 @@ export const PARSE_CORPUS: readonly ParseFixture[] = [
     },
   },
   {
+    id: 'doubled-avalanche',
+    input: 'Abomasnow 2x Avalanche vs Incin',
+    exercises: ['doubled:2x', 'speciesAlias:Incin'],
+    expected: {
+      attacker: {
+        pokemon: {
+          species: 'Abomasnow',
+          move: 'Avalanche',
+          doubled: true,
+          nature: 'Quiet',
+          ability: 'Snow Warning',
+        },
+        errors: [],
+      },
+      defender: {
+        pokemon: {
+          species: 'Incineroar',
+          move: 'Flare Blitz',
+          nature: 'Careful',
+          ability: 'Intimidate',
+        },
+        errors: [],
+      },
+      fieldConditions: { weather: 'Snow' },
+    },
+  },
+  {
+    id: 'rage-fist-times-hit',
+    input: 'Annihilape Rage Fist 3 vs Incin',
+    exercises: ['timesHit:trailing', 'speciesAlias:Incin'],
+    expected: {
+      attacker: {
+        pokemon: {
+          species: 'Annihilape',
+          move: 'Rage Fist',
+          timesHit: 3,
+          nature: 'Adamant',
+          ability: 'Defiant',
+        },
+        errors: [],
+      },
+      defender: {
+        pokemon: {
+          species: 'Incineroar',
+          move: 'Flare Blitz',
+          nature: 'Careful',
+          ability: 'Intimidate',
+        },
+        errors: [],
+      },
+      fieldConditions: {},
+    },
+  },
+  {
     id: 'alias-basc-lr3-zardy',
     input: '32+ Basc LR3 vs 24/14 ZardY',
     exercises: ['speciesAlias:Basc', 'moveAlias:LR3', 'speciesAlias:ZardY'],

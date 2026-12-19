@@ -55,6 +55,7 @@ export const moveAliases = {
   'Power Gem': ['PGem', 'PG', 'Gem'],
   'Power Whip': ['PW', 'PWhip'],
   'Quick Attack': ['QA'],
+  'Rage Fist': ['RF'],
   'Rock Slide': ['RS', 'Slide'],
   'Shadow Ball': ['SB'],
   'Shadow Sneak': ['SS'],

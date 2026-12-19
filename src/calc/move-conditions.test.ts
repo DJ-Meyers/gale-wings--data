@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import { TIMES_HIT_MAX, TIMES_HIT_MIN } from '../schemas/pokemon.js'
 import {
   conditionalBasePower,
+  DOUBLING_MOVE_NAMES,
   relevantConditions,
 } from './move-conditions.js'
 
@@ -132,6 +134,31 @@ describe('relevantConditions', () => {
       label: 'Number of hits',
       min: 2,
       max: 5,
+    })
+  })
+})
+
+describe('DOUBLING_MOVE_NAMES', () => {
+  it('holds exactly the moves that offer the doubled toggle', () => {
+    for (const move of DOUBLING_MOVE_NAMES) {
+      expect(relevantConditions(move).map((c) => c.id)).toContain('doubled')
+    }
+    expect(DOUBLING_MOVE_NAMES.has('Avalanche')).toBe(true)
+    expect(DOUBLING_MOVE_NAMES.has('Temper Flare')).toBe(true)
+    expect(DOUBLING_MOVE_NAMES.has('Last Respects')).toBe(false)
+  })
+})
+
+describe('Rage Fist times-hit control', () => {
+  // move-conditions.ts has no imports, so it repeats the schema bounds. The
+  // parser emits timesHit inside the schema bounds, and the control must
+  // show every value that the parser can emit.
+  it('has the same bounds as calcParametersSchema timesHit', () => {
+    const [control] = relevantConditions('Rage Fist')
+    expect(control).toMatchObject({
+      id: 'timesHit',
+      min: TIMES_HIT_MIN,
+      max: TIMES_HIT_MAX,
     })
   })
 })

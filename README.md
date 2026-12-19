@@ -21,6 +21,24 @@ See `.github/workflows/publish.yml`.
 
 ## Changelog
 
+### 4.5.0
+
+- **`doubled` from the parser.** `ParsedPokemon` and `calcParametersSchema`
+  have an optional `doubled` boolean. The parser sets it from a `2x` / `x2`
+  token or the `double` / `doubled` keyword on a move that doubles on a
+  battle condition (Avalanche, Temper Flare, …). `parsedPokemonToCalcSide`
+  passes it to `MoveConditions.doubled`.
+- **`DOUBLING_MOVE_NAMES`** (`/calc`): the moves that the `doubled`
+  condition applies to.
+- **`timesHit` from the parser.** `ParsedPokemon` and `calcParametersSchema`
+  have an optional `timesHit` integer (0..6, `TIMES_HIT_MIN` /
+  `TIMES_HIT_MAX` in `/schemas`). The parser sets it from a count after
+  Rage Fist (`Rage Fist 3`, `RF3`). `parsedPokemonToCalcSide` passes it to
+  `MoveConditions.timesHit`.
+- **Move alias:** `RF` for Rage Fist.
+- **Parse corpus:** new fixtures `doubled-avalanche` and
+  `rage-fist-times-hit`.
+
 ### 4.4.2
 
 - **Base-power overrides work on computed-power moves.** `@smogon/calc`

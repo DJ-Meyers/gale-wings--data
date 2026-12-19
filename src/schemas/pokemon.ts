@@ -36,6 +36,12 @@ export const ALLIES_FAINTED_MAX = 5
 export const HITS_MIN = 1
 export const HITS_MAX = 10
 
+/** Bounds for the Rage Fist times-hit count. Rage Fist gains 50 BP for each
+ *  hit and caps at 350 BP, so counts above 6 add nothing. The
+ *  `gale-wings--api` parser reuses this bound. */
+export const TIMES_HIT_MIN = 0
+export const TIMES_HIT_MAX = 6
+
 const championsPokemonSchema = (speciesName: ChampionsSpecies) => {
   const species = getSpecies(speciesName)
   return z.object({
@@ -92,6 +98,13 @@ const calcParametersSchema = z.object({
   // Permissive global range; per-move validity (e.g. Icicle Spear 2–5) is
   // enforced parser-side, mirroring how `move` is intentionally un-narrowed.
   hits: z.number().int().min(HITS_MIN).max(HITS_MAX).optional(),
+  // A `2x` token or the `double` / `doubled` keyword on a doubling move
+  // (Avalanche, Temper Flare, …). Optional, no .default, like the other parser-emitted
+  // condition fields.
+  doubled: z.boolean().optional(),
+  // A count after Rage Fist ("Rage Fist 3"): the times the user was hit.
+  // Optional, no .default, like the other parser-emitted condition fields.
+  timesHit: z.number().int().min(TIMES_HIT_MIN).max(TIMES_HIT_MAX).optional(),
 })
 
 const championsPokemonWithCalcParametersSchema = (speciesName: ChampionsSpecies) =>
