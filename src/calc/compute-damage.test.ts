@@ -1,12 +1,14 @@
-import { Pokemon } from '@smogon/calc'
+import { Pokemon, toID } from '@smogon/calc'
 import { describe, expect, it } from 'vitest'
 
+import type { CalcSide } from './compute-damage.js'
 import type {
   CalcParameters,
   ChampionsPokemon,
   FieldConditions,
 } from '../types/index.js'
 import {
+  CALC_COMPUTED_BP_MOVES,
   computeCurHp,
   computeDamage,
   shouldActivateAbility,
@@ -40,6 +42,15 @@ const incineroar: ChampionsPokemon = {
   ability: 'Intimidate',
   item: 'Leftovers',
   statPoints: { hp: 30, atk: 3, def: 12, spa: 0, spd: 17, spe: 4 },
+  moves: [],
+}
+
+const specialTorkoal: ChampionsPokemon = {
+  species: 'Torkoal',
+  nature: 'Quiet',
+  ability: 'White Smoke',
+  item: 'Charcoal',
+  statPoints: { hp: 32, atk: 0, def: 2, spa: 32, spd: 0, spe: 0 },
   moves: [],
 }
 
@@ -461,6 +472,57 @@ describe('computeDamage', () => {
     expect(overrideOnly).not.toBeNull()
     expect(overrideWithAllies).not.toBeNull()
     expect(overrideWithAllies!.range).toEqual(overrideOnly!.range)
+  })
+
+  describe('basePowerOverride on a move the calc computes itself', () => {
+    const eruption = (conditions: CalcSide['conditions']) =>
+      computeDamage(
+        { pokemon: specialTorkoal, params: baseParams, conditions },
+        { pokemon: incineroar, params: baseParams },
+        'Eruption',
+        emptyField,
+      )
+
+    it('uses the override, not the HP formula (the 75BP Eruption repro)', () => {
+      // At full HP the calc gives Eruption 150 BP. At 50% HP it gives 75 BP,
+      // so a 75 BP override at full HP must deal the same damage as that.
+      const native = eruption({})
+      const overridden = eruption({ basePowerOverride: 75 })
+      const halfHp = eruption({ hpPercent: 50 })
+      expect(native).not.toBeNull()
+      expect(overridden).not.toBeNull()
+      expect(overridden!.range).toEqual(halfHp!.range)
+      expect(overridden!.range[1]).toBeLessThan(native!.range[1])
+    })
+
+    it('shows the override once in desc, after the real move name', () => {
+      const r = eruption({ basePowerOverride: 75 })
+      expect(r!.desc).toMatch(/Torkoal Eruption \(75 BP\) vs\. /)
+      expect(r!.desc.match(/\(\d+ BP\)/g)).toHaveLength(1)
+    })
+
+    it('uses the override for a weight-based move (Low Kick)', () => {
+      const lowKick = (conditions: CalcSide['conditions']) =>
+        computeDamage(
+          { pokemon: incineroar, params: baseParams, conditions },
+          { pokemon: incineroar, params: baseParams },
+          'Low Kick',
+          emptyField,
+        )
+      // Incineroar weighs 83 kg, so the calc gives Low Kick 80 BP.
+      expect(lowKick({ basePowerOverride: 80 })!.range).toEqual(
+        lowKick({})!.range,
+      )
+      expect(lowKick({ basePowerOverride: 120 })!.range[1]).toBeGreaterThan(
+        lowKick({})!.range[1],
+      )
+    })
+
+    it('lists only real move names', () => {
+      for (const name of CALC_COMPUTED_BP_MOVES) {
+        expect(gen.moves.get(toID(name))?.name).toBe(name)
+      }
+    })
   })
 
   it('routes conditions.hits into Move — more hits deal more damage', () => {

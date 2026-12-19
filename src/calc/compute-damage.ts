@@ -87,6 +87,41 @@ const withMoveBP = (
   return `${desc.slice(0, insertAt)} (${basePower} BP)${rest}`
 }
 
+// Moves whose base power @smogon/calc computes from battle state (HP, speed,
+// weight, boosts, the hit number, …) in its base-power switch. The switch
+// selects the case by `move.name`, and these cases do not read `move.bp`, so
+// overrides.basePower alone has no effect on them: "75BP Eruption" stayed at
+// the HP-based 150. The other cases (Payback, Hex, Weather Ball, …) start
+// from `move.bp`, so the override works for them without this list.
+// Source: calculateBasePowerSMSSSV in @smogon/calc/dist/mechanics/gen789.js
+// (0.12.0). Examine the list again when the calc dependency changes.
+export const CALC_COMPUTED_BP_MOVES: ReadonlySet<string> = new Set([
+  'Crush Grip',
+  'Dragon Energy',
+  'Electro Ball',
+  'Eruption',
+  'Flail',
+  'Fling',
+  'Grass Knot',
+  'Gyro Ball',
+  'Hard Press',
+  'Heat Crash',
+  'Heavy Slam',
+  'Low Kick',
+  'Natural Gift',
+  'Nature Power',
+  'Power Trip',
+  'Punishment',
+  'Reversal',
+  'Stored Power',
+  'Tera Blast',
+  'Triple Axel',
+  'Triple Kick',
+  'Water Shuriken',
+  'Water Spout',
+  'Wring Out',
+])
+
 export type DamageCalcResult = {
   desc: string
   range: [number, number]
@@ -152,7 +187,8 @@ export const computeDamage = (
   try {
     if (!hasSpecies(toSmogonName(attacker.pokemon.species))) return null
     if (!hasSpecies(toSmogonName(defender.pokemon.species))) return null
-    if (!gen.moves.get(toID(moveName))) return null
+    const moveData = gen.moves.get(toID(moveName))
+    if (!moveData) return null
 
     const atkAbilityOn = shouldActivateAbility(
       attacker.pokemon,
@@ -206,9 +242,24 @@ export const computeDamage = (
       options.isSingleTarget && isSpreadMove(moveName)
         ? ({ target: 'normal' } as const)
         : undefined
+    // For a move in CALC_COMPUTED_BP_MOVES, a forced base power also renames
+    // the move, so the calc's switch does not find a case for it and uses
+    // `move.bp`. The new name is the one that desc shows ("Torkoal Eruption
+    // (75 BP) vs. …"). The calc reads the type changes of Weather Ball and
+    // Terrain Pulse from `originalName`, which keeps the real name.
+    const computedBpName =
+      basePower !== undefined && CALC_COMPUTED_BP_MOVES.has(moveData.name)
+        ? `${moveData.name} (${basePower} BP)`
+        : undefined
     const overrides =
       basePower !== undefined
-        ? { ...spreadOverride, basePower }
+        ? {
+            ...spreadOverride,
+            basePower,
+            ...(computedBpName && {
+              name: computedBpName as typeof moveData.name,
+            }),
+          }
         : spreadOverride
 
     const makeMove = (extraOverrides?: { type: '???' }) =>
@@ -258,7 +309,7 @@ export const computeDamage = (
               calcField,
             ),
           ),
-          move.name,
+          moveData.name,
           basePower,
         ),
         range,
@@ -269,7 +320,7 @@ export const computeDamage = (
     }
 
     return {
-      desc: withMoveBP(result.desc(), move.name, basePower),
+      desc: withMoveBP(result.desc(), moveData.name, basePower),
       range,
       koChance: result.kochance()?.text ?? '',
       defenderMaxHp,
