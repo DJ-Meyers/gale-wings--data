@@ -4,6 +4,8 @@ import {
   calcParametersSchema,
   championsPokemonSchema,
   looseChampionsPokemonSchema,
+  TIMES_HIT_MAX,
+  TIMES_HIT_MIN,
 } from './pokemon'
 
 const baseIncineroar = {
@@ -310,5 +312,59 @@ describe('calcParametersSchema hits', () => {
       hits: 2.5,
     })
     expect(result.success).toBe(false)
+  })
+})
+
+describe('calcParametersSchema doubled', () => {
+  const baseCalc = {
+    teraType: '',
+    boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    status: '',
+  }
+
+  it('should accept true and keep it', () => {
+    const result = calcParametersSchema.safeParse({ ...baseCalc, doubled: true })
+    expect(result.success).toBe(true)
+    if (result.success) expect(result.data.doubled).toBe(true)
+  })
+
+  it('should leave doubled absent when it is not given', () => {
+    const result = calcParametersSchema.safeParse(baseCalc)
+    expect(result.success).toBe(true)
+    if (result.success) expect('doubled' in result.data).toBe(false)
+  })
+
+  it('should reject a non-boolean value', () => {
+    const result = calcParametersSchema.safeParse({ ...baseCalc, doubled: 2 })
+    expect(result.success).toBe(false)
+  })
+})
+
+describe('calcParametersSchema timesHit', () => {
+  const baseCalc = {
+    teraType: '',
+    boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    status: '',
+  }
+
+  it('should accept the bounds and keep the value', () => {
+    for (const timesHit of [TIMES_HIT_MIN, TIMES_HIT_MAX]) {
+      const result = calcParametersSchema.safeParse({ ...baseCalc, timesHit })
+      expect(result.success).toBe(true)
+      if (result.success) expect(result.data.timesHit).toBe(timesHit)
+    }
+  })
+
+  it('should leave timesHit absent when it is not given', () => {
+    const result = calcParametersSchema.safeParse(baseCalc)
+    expect(result.success).toBe(true)
+    if (result.success) expect('timesHit' in result.data).toBe(false)
+  })
+
+  it('should reject a value out of range or not an integer', () => {
+    for (const timesHit of [TIMES_HIT_MIN - 1, TIMES_HIT_MAX + 1, 2.5]) {
+      const result = calcParametersSchema.safeParse({ ...baseCalc, timesHit })
+      expect(result.success).toBe(false)
+    }
   })
 })
